@@ -1,0 +1,30 @@
+{
+  "name": "unykorn-genesis-deployment",
+  "version": "1.0.0",
+  "description": "Genesis deployment kit for Unykorn L1 sovereign chain",
+  "main": "index.js",
+  "scripts": {
+    "generate-wallet": "node scripts/generate_wallet.js",
+    "deploy:unykorn": "hardhat run scripts/deploy_genesis.js --network unykorn",
+    "deploy:localhost": "hardhat run scripts/deploy_genesis.js --network localhost",
+    "compile": "hardhat compile",
+    "clean": "hardhat clean"
+  },
+  "keywords": [
+    "unykorn",
+    "genesis",
+    "blockchain",
+    "l1",
+    "sovereign"
+  ],
+  "author": "Unykorn Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "hardhat": "^2.19.4",
+    "dotenv": "^16.3.1"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.0.1"
+  }
+}

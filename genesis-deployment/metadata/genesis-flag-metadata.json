@@ -1,0 +1,61 @@
+{
+  "name": "Unykorn Genesis Flag #0",
+  "description": "Birth certificate of the Unykorn L1 sovereign chain. The first NFT ever minted on this blockchain, representing the Prime Ancestor deployment. This immutable token marks the genesis moment when the four-chromosome DNA was inscribed on-chain, establishing the sovereign identity of the Unykorn mainnet.",
+  "image": "ipfs://QmUnykornGenesisFlagImage",
+  "animation_url": "ipfs://QmUnykornGenesisFlagAnimation",
+  "external_url": "https://unykorn.org/genesis",
+  "attributes": [
+    {
+      "trait_type": "Type",
+      "value": "Genesis Flag"
+    },
+    {
+      "trait_type": "Chain",
+      "value": "Unykorn L1"
+    },
+    {
+      "trait_type": "Chain ID",
+      "value": "1337"
+    },
+    {
+      "trait_type": "Token ID",
+      "value": "0"
+    },
+    {
+      "trait_type": "Rarity",
+      "value": "Unique (1 of 1)"
+    },
+    {
+      "trait_type": "Generation",
+      "value": "Genesis (G0)"
+    },
+    {
+      "trait_type": "Consensus",
+      "value": "QBFT"
+    },
+    {
+      "trait_type": "Chromosome Count",
+      "value": "4"
+    },
+    {
+      "trait_type": "Status",
+      "value": "Prime Ancestor"
+    },
+    {
+      "trait_type": "Significance",
+      "value": "Birth Certificate"
+    }
+  ],
+  "properties": {
+    "category": "genesis",
+    "collection": "Unykorn Genesis",
+    "creators": [
+      {
+        "address": "GENESIS_DEPLOYER_ADDRESS",
+        "share": 100
+      }
+    ]
+  },
+  "background_color": "7B2CBF",
+  "schema_version": "1.0.0"
+}
