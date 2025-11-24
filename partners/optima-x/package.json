@@ -1,0 +1,40 @@
+{
+  "name": "@optima-x/core",
+  "version": "1.0.0",
+  "description": "OPTIMA X™ Institutional Settlement Fabric - Smart Contracts",
+  "author": "OPTIMA Financial Technologies",
+  "license": "PROPRIETARY",
+  "private": true,
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy:local": "hardhat run scripts/deploy_all.js --network localhost",
+    "deploy:unykorn": "hardhat run scripts/deploy_all.js --network unykorn",
+    "deploy:core": "hardhat run scripts/deploy_core.js --network unykorn",
+    "deploy:worldline": "hardhat run scripts/deploy_worldline.js --network unykorn",
+    "deploy:compliance": "hardhat run scripts/deploy_compliance.js --network unykorn",
+    "verify:core": "hardhat run scripts/verify_core.js --network unykorn",
+    "clean": "hardhat clean",
+    "node": "hardhat node"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "@nomicfoundation/hardhat-verify": "^2.0.0",
+    "@typechain/ethers-v6": "^0.5.0",
+    "@typechain/hardhat": "^9.0.0",
+    "@types/node": "^20.0.0",
+    "hardhat": "^2.19.0",
+    "hardhat-gas-reporter": "^1.0.9",
+    "solidity-coverage": "^0.8.5",
+    "typechain": "^8.3.0"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.0.0",
+    "@openzeppelin/contracts-upgradeable": "^5.0.0",
+    "dotenv": "^16.3.1",
+    "ethers": "^6.9.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,322 @@
+[
+  {
+    "name": "Atlanta NIL Agency",
+    "tld": "nil",
+    "region": "Southeast US",
+    "industry": "College Athletics & AI Marketing",
+    "franchisePrice": 250000,
+    "projectedYield": 85000,
+    "description": "First-of-its-kind NIL agency combining college athlete representation with AI-powered brand matching platform",
+    "operator": "TBD",
+    "xContract": {
+      "protocol": 10,
+      "tldMaster": 5,
+      "validator": 5,
+      "operator": 80
+    }
+  },
+  {
+    "name": "Houston Energy Hub",
+    "tld": "oil",
+    "region": "Texas Gulf Coast",
+    "industry": "Tokenized Oil & Gas Distribution",
+    "franchisePrice": 500000,
+    "projectedYield": 175000,
+    "description": "Tokenized oil & gas trading platform with direct pipeline to refineries and distribution networks",
+    "operator": "TBD",
+    "xContract": {
+      "protocol": 10,
+      "tldMaster": 5,
+      "validator": 5,
+      "operator": 80
+    }
+  },
+  {
+    "name": "Midwest Distribution Network",
+    "tld": "oil",
+    "region": "Midwest US",
+    "industry": "Energy Logistics & Distribution",
+    "franchisePrice": 400000,
+    "projectedYield": 140000,
+    "description": "Regional energy distribution network covering 12 states with real-time pricing and delivery",
+    "operator": "TBD",
+    "xContract": {
+      "protocol": 10,
+      "tldMaster": 5,
+      "validator": 5,
+      "operator": 80
+    }
+  },
+  {
+    "name": "Georgia Real Estate Fractional",
+    "tld": "real",
+    "region": "Southeast US",
+    "industry": "Fractional Commercial Real Estate",
+    "franchisePrice": 350000,
+    "projectedYield": 120000,
+    "description": "Fractional ownership platform for commercial properties across Atlanta metro area",
+    "operator": "TBD",
+    "xContract": {
+      "protocol": 10,
+      "tldMaster": 5,
+      "validator": 5,
+      "operator": 80
+    }
+  },
+  {
+    "name": "Silicon Valley AI Infrastructure",
+    "tld": "ai",
+    "region": "San Francisco Bay Area",
+    "industry": "AI Model Training & GPU Clusters",
+    "franchisePrice": 750000,
+    "projectedYield": 250000,
+    "description": "Tokenized GPU clusters and compute resources for AI training workloads",
+    "operator": "TBD",
+    "xContract": {
+      "protocol": 10,
+      "tldMaster": 5,
+      "validator": 5,
+      "operator": 80
+    }
+  },
+  {
+    "name": "Miami Sports Marketing",
+    "tld": "sports",
+    "region": "Southeast US",
+    "industry": "Professional Sports & Athlete Partnerships",
+    "franchisePrice": 300000,
+    "projectedYield": 95000,
+    "description": "Sports marketing agency with NBA, MLB, and international soccer partnerships",
+    "operator": "TBD",
+    "xContract": {
+      "protocol": 10,
+      "tldMaster": 5,
+      "validator": 5,
+      "operator": 80
+    }
+  },
+  {
+    "name": "Nashville Music Rights Fund",
+    "tld": "music",
+    "region": "Tennessee",
+    "industry": "Music Royalties & Publishing Rights",
+    "franchisePrice": 450000,
+    "projectedYield": 150000,
+    "description": "Fractional ownership of country music catalog and ongoing royalty streams",
+    "operator": "TBD",
+    "xContract": {
+      "protocol": 10,
+      "tldMaster": 5,
+      "validator": 5,
+      "operator": 80
+    }
+  },
+  {
+    "name": "New York Fashion District",
+    "tld": "fashion",
+    "region": "Northeast US",
+    "industry": "Luxury Fashion & Designer Goods",
+    "franchisePrice": 400000,
+    "projectedYield": 135000,
+    "description": "Luxury fashion brand partnerships and designer collaborations in NYC fashion district",
+    "operator": "TBD",
+    "xContract": {
+      "protocol": 10,
+      "tldMaster": 5,
+      "validator": 5,
+      "operator": 80
+    }
+  },
+  {
+    "name": "Los Angeles Film Financing",
+    "tld": "film",
+    "region": "Southern California",
+    "industry": "Independent Film Production & Distribution",
+    "franchisePrice": 600000,
+    "projectedYield": 200000,
+    "description": "Film financing platform with revenue-sharing for independent productions",
+    "operator": "TBD",
+    "xContract": {
+      "protocol": 10,
+      "tldMaster": 5,
+      "validator": 5,
+      "operator": 80
+    }
+  },
+  {
+    "name": "Phoenix Solar Farms",
+    "tld": "solar",
+    "region": "Southwest US",
+    "industry": "Solar Energy Generation & Storage",
+    "franchisePrice": 550000,
+    "projectedYield": 180000,
+    "description": "Solar farm network across Arizona with battery storage and grid integration",
+    "operator": "TBD",
+    "xContract": {
+      "protocol": 10,
+      "tldMaster": 5,
+      "validator": 5,
+      "operator": 80
+    }
+  },
+  {
+    "name": "Boston Biotech Research",
+    "tld": "biotech",
+    "region": "Northeast US",
+    "industry": "Biotechnology R&D & Patent Licensing",
+    "franchisePrice": 800000,
+    "projectedYield": 280000,
+    "description": "Biotech research funding with patent licensing and revenue sharing",
+    "operator": "TBD",
+    "xContract": {
+      "protocol": 10,
+      "tldMaster": 5,
+      "validator": 5,
+      "operator": 80
+    }
+  },
+  {
+    "name": "Chicago Data Center REIT",
+    "tld": "datacenter",
+    "region": "Midwest US",
+    "industry": "Data Center Infrastructure & Colocation",
+    "franchisePrice": 900000,
+    "projectedYield": 320000,
+    "description": "Data center REIT with cloud provider partnerships and enterprise colocation",
+    "operator": "TBD",
+    "xContract": {
+      "protocol": 10,
+      "tldMaster": 5,
+      "validator": 5,
+      "operator": 80
+    }
+  },
+  {
+    "name": "Seattle Gaming Studios",
+    "tld": "gaming",
+    "region": "Pacific Northwest",
+    "industry": "Game Development & In-Game Economies",
+    "franchisePrice": 425000,
+    "projectedYield": 145000,
+    "description": "Gaming studio partnerships with Web3 integration and in-game asset tokenization",
+    "operator": "TBD",
+    "xContract": {
+      "protocol": 10,
+      "tldMaster": 5,
+      "validator": 5,
+      "operator": 80
+    }
+  },
+  {
+    "name": "Denver Cannabis Cultivation",
+    "tld": "cannabis",
+    "region": "Rocky Mountain",
+    "industry": "Legal Cannabis Cultivation & Distribution",
+    "franchisePrice": 375000,
+    "projectedYield": 125000,
+    "description": "Licensed cannabis cultivation with multi-state distribution network",
+    "operator": "TBD",
+    "xContract": {
+      "protocol": 10,
+      "tldMaster": 5,
+      "validator": 5,
+      "operator": 80
+    }
+  },
+  {
+    "name": "Napa Valley Vineyard Fund",
+    "tld": "vineyard",
+    "region": "Northern California",
+    "industry": "Premium Wine Production & Distribution",
+    "franchisePrice": 650000,
+    "projectedYield": 220000,
+    "description": "Fractional ownership of Napa Valley vineyards with premium wine allocation",
+    "operator": "TBD",
+    "xContract": {
+      "protocol": 10,
+      "tldMaster": 5,
+      "validator": 5,
+      "operator": 80
+    }
+  },
+  {
+    "name": "Texas Warehouse Logistics",
+    "tld": "warehouse",
+    "region": "Texas",
+    "industry": "Industrial Warehouse & Logistics",
+    "franchisePrice": 500000,
+    "projectedYield": 165000,
+    "description": "Industrial warehouse network with e-commerce fulfillment and distribution",
+    "operator": "TBD",
+    "xContract": {
+      "protocol": 10,
+      "tldMaster": 5,
+      "validator": 5,
+      "operator": 80
+    }
+  },
+  {
+    "name": "Las Vegas Hospitality Fund",
+    "tld": "hotel",
+    "region": "Nevada",
+    "industry": "Hotel & Resort Operations",
+    "franchisePrice": 850000,
+    "projectedYield": 295000,
+    "description": "Fractional ownership in Las Vegas resort properties with gaming revenue",
+    "operator": "TBD",
+    "xContract": {
+      "protocol": 10,
+      "tldMaster": 5,
+      "validator": 5,
+      "operator": 80
+    }
+  },
+  {
+    "name": "Orlando Tourism Ventures",
+    "tld": "tourism",
+    "region": "Florida",
+    "industry": "Theme Parks & Tourism Experiences",
+    "franchisePrice": 475000,
+    "projectedYield": 160000,
+    "description": "Tourism and entertainment ventures near major Florida theme parks",
+    "operator": "TBD",
+    "xContract": {
+      "protocol": 10,
+      "tldMaster": 5,
+      "validator": 5,
+      "operator": 80
+    }
+  },
+  {
+    "name": "Portland Brewery Collective",
+    "tld": "brewery",
+    "region": "Pacific Northwest",
+    "industry": "Craft Brewery & Beverage Distribution",
+    "franchisePrice": 325000,
+    "projectedYield": 110000,
+    "description": "Craft brewery collective with regional distribution and taproom network",
+    "operator": "TBD",
+    "xContract": {
+      "protocol": 10,
+      "tldMaster": 5,
+      "validator": 5,
+      "operator": 80
+    }
+  },
+  {
+    "name": "Detroit Auto Manufacturing",
+    "tld": "auto",
+    "region": "Midwest US",
+    "industry": "Automotive Manufacturing & EV Components",
+    "franchisePrice": 700000,
+    "projectedYield": 240000,
+    "description": "Automotive component manufacturing with EV battery production partnerships",
+    "operator": "TBD",
+    "xContract": {
+      "protocol": 10,
+      "tldMaster": 5,
+      "validator": 5,
+      "operator": 80
+    }
+  }
+]

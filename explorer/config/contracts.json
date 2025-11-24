@@ -1,0 +1,310 @@
+{
+  "name": "Unykorn RWA Contract Registry",
+  "description": "Real World Asset protocol contracts with compliance verification",
+  "chain_id": 1337,
+  "version": "1.0.0",
+  "updated": "2025-11-24",
+  "contracts": {
+    "genesis": [
+      {
+        "name": "UnykornGenesisDNA",
+        "address": "0x1A6C2CdB34551226ba870cE9D6B276963DC6Ca19",
+        "type": "Genesis Ceremony",
+        "category": "System",
+        "verified": true,
+        "compliance_level": "SYSTEM",
+        "description": "4-chromosome sovereign genome - immutable chain identity",
+        "functions": [
+          "getGenomeHash() → bytes32",
+          "getChromosome(uint8) → bytes32",
+          "getPrimeAncestor() → address",
+          "getGenesisTimestamp() → uint256"
+        ],
+        "events": [
+          "GenomeBorn(bytes32 genomeHash, bytes32 chrA, bytes32 chrB, bytes32 chrC, bytes32 chrD, address creator, uint256 timestamp)"
+        ],
+        "badges": ["GENESIS", "IMMUTABLE", "SYSTEM"]
+      },
+      {
+        "name": "UnykornGenesisFlag",
+        "address": "0x1a34847B1C27431e1635C16C171A0294854AaD9F",
+        "type": "ERC-721 NFT",
+        "category": "Genesis",
+        "verified": true,
+        "compliance_level": "SYSTEM",
+        "description": "Genesis NFT #0 - Block 0 birth certificate",
+        "functions": [
+          "ownerOf(uint256) → address",
+          "tokenURI(uint256) → string",
+          "totalSupply() → uint256"
+        ],
+        "events": [
+          "Transfer(address from, address to, uint256 tokenId)",
+          "FlagMinted(uint256 tokenId, address to, uint256 timestamp)"
+        ],
+        "badges": ["GENESIS", "NFT", "IMMUTABLE"]
+      }
+    ],
+    "treasury": [
+      {
+        "name": "UnykornTreasury",
+        "address": "0xb9FA1FD42E8C6767c04cE1765504249200824EB0",
+        "type": "Treasury Management",
+        "category": "Finance",
+        "verified": true,
+        "compliance_level": "CRITICAL",
+        "description": "Time-locked treasury with 10,000 ETH locked until Nov 24, 2026",
+        "tvl_eth": "10000",
+        "lock_expires": "2026-11-24T00:00:00Z",
+        "functions": [
+          "createVault(string name, uint256 amount, uint256 unlockTime) → uint256",
+          "deposit() payable",
+          "withdraw(uint256 vaultId, uint256 amount)",
+          "getVault(uint256 vaultId) → VaultInfo",
+          "getTotalReserves() → uint256"
+        ],
+        "events": [
+          "VaultCreated(uint256 vaultId, string name, uint256 amount, uint256 unlockTime)",
+          "Deposit(address from, uint256 amount)",
+          "Withdrawal(uint256 vaultId, address to, uint256 amount)"
+        ],
+        "badges": ["TREASURY", "TIME-LOCKED", "AUDITED"]
+      },
+      {
+        "name": "TreasuryReporter",
+        "address": "0x86145e86F6721934698c23d9a236C58DF8cEaB45",
+        "type": "On-Chain Reporting",
+        "category": "Finance",
+        "verified": true,
+        "compliance_level": "CRITICAL",
+        "description": "On-chain treasury reporting and verification",
+        "functions": [
+          "getCurrentChainValue() → (uint256 total, uint256 locked, uint256 available, uint256 vaultCount)",
+          "getVaultReport(uint256 vaultId) → VaultReport",
+          "generateSnapshot() → bytes32"
+        ],
+        "events": [
+          "ReportGenerated(bytes32 snapshotHash, uint256 timestamp)",
+          "TreasurySnapshot(uint256 total, uint256 locked, uint256 available)"
+        ],
+        "badges": ["REPORTING", "TRANSPARENT", "AUDITED"]
+      }
+    ],
+    "rwa_protocol": [
+      {
+        "name": "SystemConfig",
+        "address": "0xE6f69961Aa54831ee7Ab3F816Ec30Bcc2d545cC8",
+        "type": "System Configuration",
+        "category": "Governance",
+        "verified": true,
+        "compliance_level": "CRITICAL",
+        "description": "Protocol registry and parameter management",
+        "functions": [
+          "setParameter(string key, uint256 value)",
+          "getParameter(string key) → uint256",
+          "pause()",
+          "unpause()",
+          "isOperational() → bool"
+        ],
+        "events": [
+          "ParameterUpdated(string key, uint256 oldValue, uint256 newValue)",
+          "SystemPaused(address by)",
+          "SystemUnpaused(address by)"
+        ],
+        "badges": ["GOVERNANCE", "UPGRADEABLE", "AUDITED"]
+      },
+      {
+        "name": "ComplianceRegistry",
+        "address": "0xdc2aA7852575ba4407bec4a0BfC2856d41C03110",
+        "type": "KYC/AML Registry",
+        "category": "Compliance",
+        "verified": true,
+        "compliance_level": "CRITICAL",
+        "description": "KYC/AML compliance enforcement for all participants",
+        "functions": [
+          "registerUser(address user, uint8 level)",
+          "revokeUser(address user, string reason)",
+          "isCompliant(address user) → bool",
+          "getComplianceLevel(address user) → uint8",
+          "getTotalUsers() → uint256"
+        ],
+        "events": [
+          "UserRegistered(address user, uint8 level, uint256 timestamp)",
+          "UserRevoked(address user, string reason, uint256 timestamp)",
+          "ComplianceUpdated(address user, uint8 oldLevel, uint8 newLevel)"
+        ],
+        "badges": ["COMPLIANCE", "KYC/AML", "REGULATORY"]
+      },
+      {
+        "name": "VaultProofNFT",
+        "address": "0xD24d41a847683a45A9989e39A3d6442B63C9A810",
+        "type": "ERC-721 NFT",
+        "category": "RWA",
+        "verified": true,
+        "compliance_level": "HIGH",
+        "description": "Asset anchors with immutable Proof-of-Funds",
+        "functions": [
+          "mint(address to, string uri, bytes32 proofHash) → uint256",
+          "getProofHash(uint256 tokenId) → bytes32",
+          "getAssetValue(uint256 tokenId) → uint256",
+          "totalSupply() → uint256"
+        ],
+        "events": [
+          "VaultProofMinted(uint256 tokenId, address owner, bytes32 proofHash)",
+          "ProofVerified(uint256 tokenId, bytes32 proofHash, bool verified)",
+          "Transfer(address from, address to, uint256 tokenId)"
+        ],
+        "badges": ["RWA", "NFT", "PROOF-OF-FUNDS", "AUDITED"]
+      },
+      {
+        "name": "CollateralManager",
+        "address": "0x55a536da387D5cb52A59B9283AE2643f29E0B099",
+        "type": "Vault Engine",
+        "category": "DeFi",
+        "verified": true,
+        "compliance_level": "HIGH",
+        "description": "Overcollateralized lending with liquidation engine",
+        "functions": [
+          "depositCollateral() payable",
+          "withdrawCollateral(uint256 amount)",
+          "borrow(uint256 amount)",
+          "repay(uint256 amount)",
+          "liquidate(address user)",
+          "getCollateralRatio(address user) → uint256"
+        ],
+        "events": [
+          "CollateralDeposited(address user, uint256 amount)",
+          "CollateralWithdrawn(address user, uint256 amount)",
+          "Borrowed(address user, uint256 amount)",
+          "Repaid(address user, uint256 amount)",
+          "Liquidation(address user, uint256 collateralSeized, uint256 debtCovered)"
+        ],
+        "badges": ["DeFi", "LENDING", "LIQUIDATION", "AUDITED"]
+      },
+      {
+        "name": "UnyUSDStablecoin",
+        "address": "0xE70fA70e2FeBF032BF70839baBC57fe2EcadaCfa",
+        "type": "ERC-20 Stablecoin",
+        "category": "Stablecoin",
+        "verified": true,
+        "compliance_level": "CRITICAL",
+        "description": "120% overcollateralized stablecoin pegged to USD",
+        "peg": "1 UnyUSD = 1 USD",
+        "collateral_ratio": "120%",
+        "functions": [
+          "mint(address to, uint256 amount)",
+          "burn(uint256 amount)",
+          "transfer(address to, uint256 amount) → bool",
+          "balanceOf(address account) → uint256",
+          "totalSupply() → uint256"
+        ],
+        "events": [
+          "Transfer(address from, address to, uint256 amount)",
+          "Mint(address to, uint256 amount)",
+          "Burn(address from, uint256 amount)",
+          "CollateralizationUpdated(uint256 ratio)"
+        ],
+        "badges": ["STABLECOIN", "USD-PEGGED", "OVERCOLLATERALIZED", "AUDITED"]
+      }
+    ],
+    "phase3_pending": [
+      {
+        "name": "FractionalRWA",
+        "address": "0x0000000000000000000000000000000000000000",
+        "type": "ERC-1400 Security Token",
+        "category": "RWA",
+        "verified": false,
+        "compliance_level": "HIGH",
+        "description": "Fractional ownership tokens with investor partitions",
+        "status": "PENDING_DEPLOYMENT",
+        "badges": ["RWA", "SECURITY-TOKEN", "FRACTIONALIZED"]
+      },
+      {
+        "name": "XRPLAnchor",
+        "address": "0x0000000000000000000000000000000000000000",
+        "type": "Cross-Chain Bridge",
+        "category": "Bridge",
+        "verified": false,
+        "compliance_level": "CRITICAL",
+        "description": "XRPL state root anchoring with multi-sig consensus",
+        "status": "PENDING_DEPLOYMENT",
+        "badges": ["BRIDGE", "XRPL", "MULTI-SIG"]
+      },
+      {
+        "name": "CrossChainBridge",
+        "address": "0x0000000000000000000000000000000000000000",
+        "type": "Asset Bridge",
+        "category": "Bridge",
+        "verified": false,
+        "compliance_level": "CRITICAL",
+        "description": "Lock/mint and burn/unlock bridge with relayer network",
+        "status": "PENDING_DEPLOYMENT",
+        "badges": ["BRIDGE", "RELAYER", "MULTI-SIG"]
+      },
+      {
+        "name": "ComplianceBridge",
+        "address": "0x0000000000000000000000000000000000000000",
+        "type": "Compliance Sync",
+        "category": "Compliance",
+        "verified": false,
+        "compliance_level": "CRITICAL",
+        "description": "Privacy-preserving KYC/AML cross-chain propagation",
+        "status": "PENDING_DEPLOYMENT",
+        "badges": ["COMPLIANCE", "PRIVACY", "CROSS-CHAIN"]
+      }
+    ]
+  },
+  "compliance_levels": {
+    "SYSTEM": {
+      "color": "#9333ea",
+      "description": "Core system contracts - immutable governance",
+      "requirements": ["Immutable", "Genesis-verified", "System-critical"]
+    },
+    "CRITICAL": {
+      "color": "#dc2626",
+      "description": "Financial/compliance contracts - highest security",
+      "requirements": ["Multi-sig", "Time-locked", "Audited", "Upgradeable"]
+    },
+    "HIGH": {
+      "color": "#ea580c",
+      "description": "RWA protocol contracts - production security",
+      "requirements": ["Audited", "Access-controlled", "Event-logged"]
+    },
+    "MEDIUM": {
+      "color": "#ca8a04",
+      "description": "Utility contracts - standard security",
+      "requirements": ["Tested", "Access-controlled"]
+    }
+  },
+  "badge_definitions": {
+    "GENESIS": "Deployed during genesis ceremony",
+    "IMMUTABLE": "Cannot be upgraded or modified",
+    "TREASURY": "Manages protocol treasury funds",
+    "TIME-LOCKED": "Time-locked withdrawals for security",
+    "AUDITED": "Security audited by third party",
+    "UPGRADEABLE": "Proxy pattern - can be upgraded",
+    "GOVERNANCE": "Protocol governance and parameters",
+    "COMPLIANCE": "KYC/AML enforcement",
+    "KYC/AML": "Know Your Customer / Anti-Money Laundering",
+    "REGULATORY": "Regulatory compliance enforcement",
+    "RWA": "Real World Asset tokenization",
+    "NFT": "Non-Fungible Token (ERC-721)",
+    "PROOF-OF-FUNDS": "Cryptographic proof of asset backing",
+    "DeFi": "Decentralized Finance protocol",
+    "LENDING": "Collateralized lending protocol",
+    "LIQUIDATION": "Automatic liquidation engine",
+    "STABLECOIN": "Stable-value token",
+    "USD-PEGGED": "Pegged to US Dollar",
+    "OVERCOLLATERALIZED": "120%+ collateralization ratio",
+    "SECURITY-TOKEN": "ERC-1400 compliant security token",
+    "FRACTIONALIZED": "Fractional ownership enabled",
+    "BRIDGE": "Cross-chain bridge component",
+    "XRPL": "XRP Ledger integration",
+    "MULTI-SIG": "Multi-signature consensus required",
+    "RELAYER": "Relayer network operated",
+    "PRIVACY": "Privacy-preserving design",
+    "CROSS-CHAIN": "Cross-chain functionality",
+    "REPORTING": "On-chain reporting and transparency",
+    "TRANSPARENT": "Publicly verifiable data"
+  }
+}

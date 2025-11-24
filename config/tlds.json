@@ -1,0 +1,1258 @@
+[
+  {
+    "label": "ai",
+    "category": "tech",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 50,
+    "description": "Artificial Intelligence & Machine Learning vertical"
+  },
+  {
+    "label": "oil",
+    "category": "energy",
+    "status": "sold",
+    "premium": true,
+    "maxFranchises": 25,
+    "description": "Oil & Gas tokenization and trading"
+  },
+  {
+    "label": "sports",
+    "category": "sports",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 100,
+    "description": "Sports franchises, teams, and athlete partnerships"
+  },
+  {
+    "label": "nil",
+    "category": "sports",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 75,
+    "description": "Name, Image, Likeness - College athlete monetization"
+  },
+  {
+    "label": "gold",
+    "category": "finance",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 20,
+    "description": "Gold-backed assets and precious metals"
+  },
+  {
+    "label": "real",
+    "category": "real-estate",
+    "status": "sold",
+    "premium": true,
+    "maxFranchises": 150,
+    "description": "Real estate tokenization and fractional ownership"
+  },
+  {
+    "label": "energy",
+    "category": "energy",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 40,
+    "description": "Renewable and traditional energy assets"
+  },
+  {
+    "label": "finance",
+    "category": "finance",
+    "status": "sold",
+    "premium": true,
+    "maxFranchises": 30,
+    "description": "Financial instruments and investment vehicles"
+  },
+  {
+    "label": "capital",
+    "category": "finance",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 25,
+    "description": "Venture capital and private equity"
+  },
+  {
+    "label": "entertainment",
+    "category": "entertainment",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 200,
+    "description": "Entertainment IP, royalties, and creator economy"
+  },
+  {
+    "label": "music",
+    "category": "entertainment",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 100,
+    "description": "Music rights, royalties, and artist funding"
+  },
+  {
+    "label": "film",
+    "category": "entertainment",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 50,
+    "description": "Film financing and revenue sharing"
+  },
+  {
+    "label": "art",
+    "category": "art",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 75,
+    "description": "Fine art, collectibles, and cultural assets"
+  },
+  {
+    "label": "wine",
+    "category": "luxury",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 30,
+    "description": "Fine wine investment and fractional ownership"
+  },
+  {
+    "label": "luxury",
+    "category": "luxury",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 40,
+    "description": "Luxury goods and high-end collectibles"
+  },
+  {
+    "label": "auto",
+    "category": "automotive",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 60,
+    "description": "Classic cars, exotic vehicles, and automotive assets"
+  },
+  {
+    "label": "crypto",
+    "category": "tech",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 50,
+    "description": "Cryptocurrency infrastructure and services"
+  },
+  {
+    "label": "defi",
+    "category": "tech",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 40,
+    "description": "Decentralized finance protocols and products"
+  },
+  {
+    "label": "nft",
+    "category": "tech",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 100,
+    "description": "NFT infrastructure and marketplaces"
+  },
+  {
+    "label": "gaming",
+    "category": "entertainment",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 150,
+    "description": "Gaming economies, esports, and virtual assets"
+  },
+  {
+    "label": "metaverse",
+    "category": "tech",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 75,
+    "description": "Virtual worlds, digital land, and metaverse infrastructure"
+  },
+  {
+    "label": "health",
+    "category": "healthcare",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 50,
+    "description": "Healthcare infrastructure and medical assets"
+  },
+  {
+    "label": "biotech",
+    "category": "healthcare",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 30,
+    "description": "Biotechnology research and development funding"
+  },
+  {
+    "label": "pharma",
+    "category": "healthcare",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 25,
+    "description": "Pharmaceutical patents and drug development"
+  },
+  {
+    "label": "agriculture",
+    "category": "commodities",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 100,
+    "description": "Agricultural land, crops, and farming assets"
+  },
+  {
+    "label": "carbon",
+    "category": "energy",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 40,
+    "description": "Carbon credits and environmental assets"
+  },
+  {
+    "label": "solar",
+    "category": "energy",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 75,
+    "description": "Solar energy projects and renewable infrastructure"
+  },
+  {
+    "label": "aviation",
+    "category": "transportation",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 30,
+    "description": "Aircraft leasing and aviation assets"
+  },
+  {
+    "label": "shipping",
+    "category": "transportation",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 40,
+    "description": "Maritime shipping and vessel financing"
+  },
+  {
+    "label": "logistics",
+    "category": "transportation",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 100,
+    "description": "Supply chain and logistics infrastructure"
+  },
+  {
+    "label": "fashion",
+    "category": "luxury",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 60,
+    "description": "Fashion brands and designer goods"
+  },
+  {
+    "label": "beauty",
+    "category": "consumer",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 80,
+    "description": "Beauty products and cosmetics brands"
+  },
+  {
+    "label": "food",
+    "category": "consumer",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 150,
+    "description": "Food & beverage franchises and brands"
+  },
+  {
+    "label": "restaurant",
+    "category": "consumer",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 200,
+    "description": "Restaurant franchises and hospitality"
+  },
+  {
+    "label": "hotel",
+    "category": "hospitality",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 50,
+    "description": "Hotel properties and hospitality assets"
+  },
+  {
+    "label": "tourism",
+    "category": "hospitality",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 100,
+    "description": "Tourism infrastructure and experiences"
+  },
+  {
+    "label": "education",
+    "category": "education",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 100,
+    "description": "Educational institutions and learning platforms"
+  },
+  {
+    "label": "research",
+    "category": "education",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 40,
+    "description": "Research institutions and IP development"
+  },
+  {
+    "label": "patent",
+    "category": "ip",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 50,
+    "description": "Patent portfolios and intellectual property"
+  },
+  {
+    "label": "trademark",
+    "category": "ip",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 75,
+    "description": "Trademark licensing and brand assets"
+  },
+  {
+    "label": "copyright",
+    "category": "ip",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 60,
+    "description": "Copyright and creative works licensing"
+  },
+  {
+    "label": "media",
+    "category": "entertainment",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 75,
+    "description": "Media properties and broadcasting rights"
+  },
+  {
+    "label": "publishing",
+    "category": "entertainment",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 80,
+    "description": "Publishing rights and content distribution"
+  },
+  {
+    "label": "software",
+    "category": "tech",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 150,
+    "description": "Software licensing and SaaS platforms"
+  },
+  {
+    "label": "cloud",
+    "category": "tech",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 50,
+    "description": "Cloud infrastructure and computing resources"
+  },
+  {
+    "label": "datacenter",
+    "category": "tech",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 30,
+    "description": "Data center assets and infrastructure"
+  },
+  {
+    "label": "telecom",
+    "category": "tech",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 40,
+    "description": "Telecommunications infrastructure"
+  },
+  {
+    "label": "5g",
+    "category": "tech",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 35,
+    "description": "5G network infrastructure and spectrum"
+  },
+  {
+    "label": "iot",
+    "category": "tech",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 75,
+    "description": "Internet of Things devices and networks"
+  },
+  {
+    "label": "robotics",
+    "category": "tech",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 40,
+    "description": "Robotics and automation systems"
+  },
+  {
+    "label": "space",
+    "category": "aerospace",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 20,
+    "description": "Space exploration and satellite assets"
+  },
+  {
+    "label": "satellite",
+    "category": "aerospace",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 25,
+    "description": "Satellite infrastructure and communications"
+  },
+  {
+    "label": "defense",
+    "category": "aerospace",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 15,
+    "description": "Defense technology and contracts"
+  },
+  {
+    "label": "mining",
+    "category": "commodities",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 30,
+    "description": "Mining operations and mineral rights"
+  },
+  {
+    "label": "silver",
+    "category": "finance",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 25,
+    "description": "Silver-backed assets and trading"
+  },
+  {
+    "label": "platinum",
+    "category": "finance",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 20,
+    "description": "Platinum and precious metals"
+  },
+  {
+    "label": "copper",
+    "category": "commodities",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 40,
+    "description": "Copper mining and industrial metals"
+  },
+  {
+    "label": "lithium",
+    "category": "commodities",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 30,
+    "description": "Lithium reserves and battery materials"
+  },
+  {
+    "label": "water",
+    "category": "commodities",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 50,
+    "description": "Water rights and infrastructure"
+  },
+  {
+    "label": "timber",
+    "category": "commodities",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 60,
+    "description": "Forestry and timber assets"
+  },
+  {
+    "label": "carbon-offset",
+    "category": "energy",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 50,
+    "description": "Carbon offset credits and green initiatives"
+  },
+  {
+    "label": "wind",
+    "category": "energy",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 75,
+    "description": "Wind energy projects and turbines"
+  },
+  {
+    "label": "hydro",
+    "category": "energy",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 40,
+    "description": "Hydroelectric power generation"
+  },
+  {
+    "label": "nuclear",
+    "category": "energy",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 15,
+    "description": "Nuclear energy infrastructure"
+  },
+  {
+    "label": "gas",
+    "category": "energy",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 35,
+    "description": "Natural gas reserves and distribution"
+  },
+  {
+    "label": "coal",
+    "category": "energy",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 30,
+    "description": "Coal assets and mining operations"
+  },
+  {
+    "label": "infrastructure",
+    "category": "construction",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 50,
+    "description": "Public infrastructure and development"
+  },
+  {
+    "label": "construction",
+    "category": "construction",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 100,
+    "description": "Construction projects and development"
+  },
+  {
+    "label": "warehouse",
+    "category": "real-estate",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 150,
+    "description": "Warehouse and industrial properties"
+  },
+  {
+    "label": "office",
+    "category": "real-estate",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 200,
+    "description": "Commercial office properties"
+  },
+  {
+    "label": "retail",
+    "category": "real-estate",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 175,
+    "description": "Retail properties and shopping centers"
+  },
+  {
+    "label": "residential",
+    "category": "real-estate",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 300,
+    "description": "Residential properties and housing"
+  },
+  {
+    "label": "apartment",
+    "category": "real-estate",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 250,
+    "description": "Apartment buildings and multifamily"
+  },
+  {
+    "label": "condo",
+    "category": "real-estate",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 200,
+    "description": "Condominium properties"
+  },
+  {
+    "label": "land",
+    "category": "real-estate",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 400,
+    "description": "Raw land and development parcels"
+  },
+  {
+    "label": "farm",
+    "category": "agriculture",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 150,
+    "description": "Farmland and agricultural operations"
+  },
+  {
+    "label": "ranch",
+    "category": "agriculture",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 100,
+    "description": "Ranches and livestock operations"
+  },
+  {
+    "label": "vineyard",
+    "category": "agriculture",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 40,
+    "description": "Vineyards and wine production"
+  },
+  {
+    "label": "brewery",
+    "category": "consumer",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 100,
+    "description": "Breweries and craft beverage production"
+  },
+  {
+    "label": "distillery",
+    "category": "consumer",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 50,
+    "description": "Distilleries and spirits production"
+  },
+  {
+    "label": "cannabis",
+    "category": "agriculture",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 75,
+    "description": "Legal cannabis cultivation and distribution"
+  },
+  {
+    "label": "fitness",
+    "category": "consumer",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 150,
+    "description": "Fitness centers and wellness franchises"
+  },
+  {
+    "label": "wellness",
+    "category": "consumer",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 125,
+    "description": "Wellness and holistic health services"
+  },
+  {
+    "label": "spa",
+    "category": "consumer",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 100,
+    "description": "Spa and beauty treatment facilities"
+  },
+  {
+    "label": "dental",
+    "category": "healthcare",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 125,
+    "description": "Dental practices and clinics"
+  },
+  {
+    "label": "medical",
+    "category": "healthcare",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 100,
+    "description": "Medical practices and healthcare facilities"
+  },
+  {
+    "label": "veterinary",
+    "category": "healthcare",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 100,
+    "description": "Veterinary clinics and animal care"
+  },
+  {
+    "label": "pet",
+    "category": "consumer",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 150,
+    "description": "Pet services and products"
+  },
+  {
+    "label": "childcare",
+    "category": "education",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 175,
+    "description": "Childcare and early education facilities"
+  },
+  {
+    "label": "senior",
+    "category": "healthcare",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 100,
+    "description": "Senior care and assisted living"
+  },
+  {
+    "label": "storage",
+    "category": "real-estate",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 200,
+    "description": "Self-storage facilities"
+  },
+  {
+    "label": "parking",
+    "category": "real-estate",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 150,
+    "description": "Parking facilities and lots"
+  },
+  {
+    "label": "carwash",
+    "category": "consumer",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 175,
+    "description": "Car wash franchises"
+  },
+  {
+    "label": "laundry",
+    "category": "consumer",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 150,
+    "description": "Laundromat and dry cleaning services"
+  },
+  {
+    "label": "cleaning",
+    "category": "consumer",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 200,
+    "description": "Cleaning services franchises"
+  },
+  {
+    "label": "security",
+    "category": "services",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 100,
+    "description": "Security services and systems"
+  },
+  {
+    "label": "insurance",
+    "category": "finance",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 75,
+    "description": "Insurance products and agencies"
+  },
+  {
+    "label": "legal",
+    "category": "services",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 100,
+    "description": "Legal services and law firms"
+  },
+  {
+    "label": "accounting",
+    "category": "services",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 125,
+    "description": "Accounting and tax services"
+  },
+  {
+    "label": "consulting",
+    "category": "services",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 100,
+    "description": "Business consulting services"
+  },
+  {
+    "label": "marketing",
+    "category": "services",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 150,
+    "description": "Marketing and advertising agencies"
+  },
+  {
+    "label": "agency",
+    "category": "services",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 175,
+    "description": "Creative and talent agencies"
+  },
+  {
+    "label": "event",
+    "category": "services",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 150,
+    "description": "Event planning and management"
+  },
+  {
+    "label": "catering",
+    "category": "consumer",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 125,
+    "description": "Catering and food services"
+  },
+  {
+    "label": "delivery",
+    "category": "logistics",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 200,
+    "description": "Delivery and courier services"
+  },
+  {
+    "label": "moving",
+    "category": "logistics",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 150,
+    "description": "Moving and relocation services"
+  },
+  {
+    "label": "rental",
+    "category": "consumer",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 175,
+    "description": "Equipment and property rental"
+  },
+  {
+    "label": "repair",
+    "category": "consumer",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 200,
+    "description": "Repair and maintenance services"
+  },
+  {
+    "label": "franchise",
+    "category": "business",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 100,
+    "description": "Franchise systems and licensing"
+  },
+  {
+    "label": "brand",
+    "category": "business",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 75,
+    "description": "Brand licensing and partnerships"
+  },
+  {
+    "label": "influencer",
+    "category": "entertainment",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 200,
+    "description": "Influencer partnerships and creator economy"
+  },
+  {
+    "label": "streaming",
+    "category": "entertainment",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 75,
+    "description": "Streaming platforms and content"
+  },
+  {
+    "label": "podcast",
+    "category": "entertainment",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 150,
+    "description": "Podcast networks and content"
+  },
+  {
+    "label": "youtube",
+    "category": "entertainment",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 175,
+    "description": "YouTube channels and creator partnerships"
+  },
+  {
+    "label": "tiktok",
+    "category": "entertainment",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 200,
+    "description": "TikTok creator economy"
+  },
+  {
+    "label": "instagram",
+    "category": "entertainment",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 175,
+    "description": "Instagram influencer partnerships"
+  },
+  {
+    "label": "social",
+    "category": "tech",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 100,
+    "description": "Social media platforms and networks"
+  },
+  {
+    "label": "marketplace",
+    "category": "tech",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 75,
+    "description": "Digital marketplaces and platforms"
+  },
+  {
+    "label": "ecommerce",
+    "category": "tech",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 200,
+    "description": "E-commerce platforms and stores"
+  },
+  {
+    "label": "app",
+    "category": "tech",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 250,
+    "description": "Mobile applications and platforms"
+  },
+  {
+    "label": "web3",
+    "category": "tech",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 100,
+    "description": "Web3 infrastructure and protocols"
+  },
+  {
+    "label": "dao",
+    "category": "tech",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 75,
+    "description": "Decentralized autonomous organizations"
+  },
+  {
+    "label": "token",
+    "category": "tech",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 150,
+    "description": "Token economics and digital assets"
+  },
+  {
+    "label": "exchange",
+    "category": "finance",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 50,
+    "description": "Digital asset exchanges"
+  },
+  {
+    "label": "wallet",
+    "category": "tech",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 100,
+    "description": "Digital wallet infrastructure"
+  },
+  {
+    "label": "custody",
+    "category": "finance",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 30,
+    "description": "Digital asset custody solutions"
+  },
+  {
+    "label": "stablecoin",
+    "category": "finance",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 40,
+    "description": "Stablecoin infrastructure"
+  },
+  {
+    "label": "payment",
+    "category": "finance",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 100,
+    "description": "Payment processing and fintech"
+  },
+  {
+    "label": "remittance",
+    "category": "finance",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 75,
+    "description": "Cross-border payments and remittance"
+  },
+  {
+    "label": "lending",
+    "category": "finance",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 60,
+    "description": "Lending protocols and platforms"
+  },
+  {
+    "label": "credit",
+    "category": "finance",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 50,
+    "description": "Credit infrastructure and scoring"
+  },
+  {
+    "label": "savings",
+    "category": "finance",
+    "status": "available",
+    "premium": false,
+    "maxFranchises": 75,
+    "description": "Savings and yield products"
+  },
+  {
+    "label": "investment",
+    "category": "finance",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 100,
+    "description": "Investment platforms and products"
+  },
+  {
+    "label": "trading",
+    "category": "finance",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 75,
+    "description": "Trading platforms and infrastructure"
+  },
+  {
+    "label": "derivatives",
+    "category": "finance",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 40,
+    "description": "Derivatives and structured products"
+  },
+  {
+    "label": "futures",
+    "category": "finance",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 35,
+    "description": "Futures contracts and trading"
+  },
+  {
+    "label": "options",
+    "category": "finance",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 35,
+    "description": "Options trading and strategies"
+  },
+  {
+    "label": "hedge",
+    "category": "finance",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 25,
+    "description": "Hedge funds and alternative assets"
+  },
+  {
+    "label": "etf",
+    "category": "finance",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 50,
+    "description": "Exchange-traded funds"
+  },
+  {
+    "label": "index",
+    "category": "finance",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 40,
+    "description": "Index funds and tracking"
+  },
+  {
+    "label": "bond",
+    "category": "finance",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 45,
+    "description": "Bond markets and fixed income"
+  },
+  {
+    "label": "treasury",
+    "category": "finance",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 30,
+    "description": "Treasury management and yield"
+  },
+  {
+    "label": "yield",
+    "category": "finance",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 60,
+    "description": "Yield optimization and strategies"
+  },
+  {
+    "label": "liquidity",
+    "category": "finance",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 50,
+    "description": "Liquidity provision and pools"
+  },
+  {
+    "label": "amm",
+    "category": "tech",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 40,
+    "description": "Automated market makers"
+  },
+  {
+    "label": "dex",
+    "category": "tech",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 50,
+    "description": "Decentralized exchanges"
+  },
+  {
+    "label": "bridge",
+    "category": "tech",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 35,
+    "description": "Cross-chain bridges and interoperability"
+  },
+  {
+    "label": "oracle",
+    "category": "tech",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 30,
+    "description": "Oracle networks and data feeds"
+  },
+  {
+    "label": "layer2",
+    "category": "tech",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 40,
+    "description": "Layer 2 scaling solutions"
+  },
+  {
+    "label": "rollup",
+    "category": "tech",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 35,
+    "description": "Rollup infrastructure"
+  },
+  {
+    "label": "zkp",
+    "category": "tech",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 30,
+    "description": "Zero-knowledge proof systems"
+  },
+  {
+    "label": "privacy",
+    "category": "tech",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 45,
+    "description": "Privacy-preserving technologies"
+  },
+  {
+    "label": "identity",
+    "category": "tech",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 50,
+    "description": "Digital identity and verification"
+  },
+  {
+    "label": "kyc",
+    "category": "compliance",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 40,
+    "description": "KYC/AML compliance solutions"
+  },
+  {
+    "label": "compliance",
+    "category": "compliance",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 50,
+    "description": "Regulatory compliance infrastructure"
+  },
+  {
+    "label": "audit",
+    "category": "services",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 60,
+    "description": "Audit and assurance services"
+  },
+  {
+    "label": "security-audit",
+    "category": "tech",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 45,
+    "description": "Smart contract and security audits"
+  }
+]

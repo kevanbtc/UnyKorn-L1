@@ -1,0 +1,36 @@
+{
+  "name": "optima-brands",
+  "version": "1.0.0",
+  "description": "Optima International Brands - Multi-brand tokenization on Unykorn L1",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy:opusd": "hardhat run scripts/deploy_opusd.js --network unykorn",
+    "deploy:credits:vitamins": "hardhat run scripts/deploy_brand_credits.js --network unykorn -- --brand vitamins",
+    "deploy:credits:cbd": "hardhat run scripts/deploy_brand_credits.js --network unykorn -- --brand cbd",
+    "deploy:credits:skincare": "hardhat run scripts/deploy_brand_credits.js --network unykorn -- --brand skincare",
+    "deploy:credits:manufacturing": "hardhat run scripts/deploy_brand_credits.js --network unykorn -- --brand manufacturing",
+    "deploy:credits:all": "hardhat run scripts/deploy_all_credits.js --network unykorn",
+    "deploy:all": "hardhat run scripts/deploy_all.js --network unykorn"
+  },
+  "keywords": [
+    "stablecoin",
+    "tokenization",
+    "store-credit",
+    "loyalty",
+    "unykorn",
+    "optima"
+  ],
+  "author": "Optima International Brands",
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ethers": "^3.0.5",
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "@nomicfoundation/hardhat-verify": "^2.0.3",
+    "hardhat": "^2.19.4"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.0.1",
+    "ethers": "^6.10.0"
+  }
+}

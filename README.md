@@ -47,6 +47,26 @@ The Unykorn RWA Protocol is a sovereign financial infrastructure for tokenizing 
                  └─────────────────────┘
 ```
 
+
+## Strategic Partners
+
+### OPTIMA X
+
+OPTIMA X is an institutional-grade digital settlement fabric leveraging Unykorn L1 infrastructure. It operates as a white-label partner layer (similar to how Arbitrum operates on Ethereum), maintaining complete brand independence while utilizing Unykorn L1 for blockchain infrastructure.
+
+**Products:**
+- **OUSD**: 1:1 USD stablecoin for institutional settlement
+- **OUSD+**: Yield-bearing note (4.5-5.5% APY) for accredited investors
+- **OT-BILL**: Tokenized T-bill fund (QIB only, $100K minimum)
+
+**Technology:**
+- **WORLDLINE**: Patent-pending multi-rail settlement orchestrator
+- **SYNAPSE**: Patent-pending AI risk engine (Graph ML for AML/fraud)
+
+**Architecture:** OPTIMA X deploys all smart contracts to Unykorn L1 (ChainID 1337), pays gas fees in ETH, and maintains independent brand identity with institutional customers.
+
+**Documentation:** See [`partners/optima-x/`](partners/optima-x/) for complete platform details, smart contracts, and deployment guides.
+
 ## Quick Start
 
 ### Prerequisites

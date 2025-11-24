@@ -205,7 +205,7 @@ This is **no longer a demo** - this is a **production-grade sovereign blockchain
 
 ## 🔒 Security Notes
 
-- **AWS Credentials:** Hardcoded in scripts (AWS_ACCESS_KEY_ID_REDACTED)
+- **AWS Credentials:** Use environment variables or AWS CLI profile
   - ⚠️ For production, rotate to IAM role-based access
   
 - **SSH Key:** `donkx-fastrun.pem` (600 permissions)

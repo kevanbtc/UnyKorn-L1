@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  tld-dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: unykorn-tld-dashboard
+    ports:
+      - "3001:3001"
+    environment:
+      - NEXT_PUBLIC_RPC_URL=https://rpc.unykorn.org
+      - NEXT_PUBLIC_TLD_REGISTRY=${TLD_REGISTRY_ADDRESS}
+      - NEXT_PUBLIC_TLD_MASTER_NFT=${TLD_MASTER_NFT_ADDRESS}
+      - NEXT_PUBLIC_FRANCHISE_NFT=${FRANCHISE_NFT_ADDRESS}
+      - NEXT_PUBLIC_SUBPASS_NFT=${SUBPASS_NFT_ADDRESS}
+    restart: unless-stopped
+    networks:
+      - unykorn-network
+
+networks:
+  unykorn-network:
+    external: true
+    name: blockscout_default

@@ -179,8 +179,8 @@ Automated issue resolution.
 
 ### Check Running Instances
 ```powershell
-$env:AWS_ACCESS_KEY_ID="AWS_ACCESS_KEY_ID_REDACTED"
-$env:AWS_SECRET_ACCESS_KEY="Db+zXtWcMLjnaM+9rwv6E0sfJpkotqCw0Rfy6Ih9"
+$env:AWS_ACCESS_KEY_ID="YOUR_AWS_ACCESS_KEY_ID"
+$env:AWS_SECRET_ACCESS_KEY="YOUR_AWS_SECRET_ACCESS_KEY"
 $env:AWS_DEFAULT_REGION="us-east-1"
 
 aws ec2 describe-instances --region us-east-1 `
@@ -301,8 +301,8 @@ sudo docker restart besu
 **Fix:**
 ```powershell
 # Tag the spare instance
-$env:AWS_ACCESS_KEY_ID="AWS_ACCESS_KEY_ID_REDACTED"
-$env:AWS_SECRET_ACCESS_KEY="Db+zXtWcMLjnaM+9rwv6E0sfJpkotqCw0Rfy6Ih9"
+$env:AWS_ACCESS_KEY_ID="YOUR_AWS_ACCESS_KEY_ID"
+$env:AWS_SECRET_ACCESS_KEY="YOUR_AWS_SECRET_ACCESS_KEY"
 $env:AWS_DEFAULT_REGION="us-east-1"
 
 aws ec2 create-tags --region us-east-1 --resources i-03405016d426695d1 `

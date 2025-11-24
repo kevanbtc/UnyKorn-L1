@@ -25,3 +25,11 @@ backups/
 *.pem
 *.key
 node_modules
+
+# Privacy System (Phase 1)
+privacy-deployment/.env
+privacy-deployment/privacy_addresses.json
+privacy-deployment/privacy_config.json
+privacy-deployment/cache/
+privacy-deployment/artifacts/
+privacy-deployment/node_modules/
