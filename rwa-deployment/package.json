@@ -1,0 +1,19 @@
+{
+  "name": "unykorn-rwa-deployment",
+  "version": "1.0.0",
+  "description": "Unykorn RWA Stack Deployment",
+  "scripts": {
+    "compile": "hardhat compile",
+    "deploy:phase1": "hardhat run scripts/deploy_phase1_core.js --network unykorn",
+    "deploy:phase2": "hardhat run scripts/deploy_phase2_rwa.js --network unykorn",
+    "deploy:phase3": "hardhat run scripts/deploy_phase3_bridges.js --network unykorn",
+    "deploy:all": "npm run deploy:phase1 && npm run deploy:phase2 && npm run deploy:phase3"
+  },
+  "dependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "@openzeppelin/contracts": "^5.0.1",
+    "dotenv": "^16.3.1",
+    "ethers": "^6.9.0",
+    "hardhat": "^2.19.2"
+  }
+}

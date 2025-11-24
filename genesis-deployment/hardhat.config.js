@@ -14,7 +14,7 @@ module.exports = {
   },
   networks: {
     unykorn: {
-      url: "https://rpc.unykorn.org",
+      url: "http://3.226.97.70:8545",
       accounts: process.env.GENESIS_PRIVATE_KEY ? [process.env.GENESIS_PRIVATE_KEY] : [],
       chainId: 1337,
       timeout: 60000

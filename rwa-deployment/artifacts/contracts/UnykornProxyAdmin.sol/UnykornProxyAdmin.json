@@ -1,0 +1,304 @@
+{
+  "_format": "hh-sol-artifact-1",
+  "contractName": "UnykornProxyAdmin",
+  "sourceName": "contracts/UnykornProxyAdmin.sol",
+  "abi": [
+    {
+      "inputs": [],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "owner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnableInvalidOwner",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "OwnableUnauthorizedAccount",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "previousOwner",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnershipTransferred",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "proxy",
+          "type": "address"
+        }
+      ],
+      "name": "ProxyPaused",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "proxy",
+          "type": "address"
+        }
+      ],
+      "name": "ProxyUnpaused",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "proxy",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "oldImpl",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "newImpl",
+          "type": "address"
+        }
+      ],
+      "name": "UpgradeExecuted",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "upgrader",
+          "type": "address"
+        }
+      ],
+      "name": "UpgraderAdded",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "upgrader",
+          "type": "address"
+        }
+      ],
+      "name": "UpgraderRemoved",
+      "type": "event"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "upgrader",
+          "type": "address"
+        }
+      ],
+      "name": "addUpgrader",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getUpgradeHistoryCount",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "owner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "proxy",
+          "type": "address"
+        }
+      ],
+      "name": "pauseProxy",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "name": "pausedProxies",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "upgrader",
+          "type": "address"
+        }
+      ],
+      "name": "removeUpgrader",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "renounceOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "transferOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "proxy",
+          "type": "address"
+        }
+      ],
+      "name": "unpauseProxy",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "name": "upgradeHistory",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "proxy",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "oldImplementation",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "newImplementation",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "timestamp",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "name": "upgraders",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ],
+  "bytecode": "0x608060405234801561001057600080fd5b50338061003757604051631e4fbdf760e01b81526000600482015260240160405180910390fd5b61004081610060565b50336000908152600360205260409020805460ff191660011790556100b0565b600080546001600160a01b038381166001600160a01b0319831681178455604051919092169283917f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09190a35050565b6104cd806100bf6000396000f3fe608060405234801561001057600080fd5b50600436106100a95760003560e01c8063b07cd20a11610071578063b07cd20a1461012f578063bc2f3fce14610142578063d264a80314610165578063e511015814610178578063f171d3971461018b578063f2fde38b146101d357600080fd5b80632bcc887b146100ae578063401406b0146100c4578063715018a6146100f75780638da5cb5b14610101578063a1b013711461011c575b600080fd5b6001546040519081526020015b60405180910390f35b6100e76100d236600461044e565b60036020526000908152604090205460ff1681565b60405190151581526020016100bb565b6100ff6101e6565b005b6000546040516001600160a01b0390911681526020016100bb565b6100ff61012a36600461044e565b6101fa565b6100ff61013d36600461044e565b61024e565b6100e761015036600461044e565b60026020526000908152604090205460ff1681565b6100ff61017336600461044e565b61029f565b6100ff61018636600461044e565b6102f0565b61019e61019936600461047e565b610344565b6040516100bb94939291906001600160a01b039485168152928416602084015292166040820152606081019190915260800190565b6100ff6101e136600461044e565b61038e565b6101ee6103d1565b6101f860006103fe565b565b6102026103d1565b6001600160a01b038116600081815260026020526040808220805460ff19166001179055517fc2d2a42749d1bf95699582a0b5e79ff36134e363d4010da324d00f47f3cce1bc9190a250565b6102566103d1565b6001600160a01b038116600081815260026020526040808220805460ff19169055517f7ccc68fd81a50aedaf9c3f6162fee38f8373797e5e258273058e20b8af46cbb39190a250565b6102a76103d1565b6001600160a01b038116600081815260036020526040808220805460ff19169055517fd85785d3bdeb1a8ffbfa72537288872243833ff4a74cc0534d7fa09ec0d1fec09190a250565b6102f86103d1565b6001600160a01b038116600081815260036020526040808220805460ff19166001179055517fb505541153a2077c0eec220d943878aa6c2fb9463d046b8c280efb99d2b51c999190a250565b6001818154811061035457600080fd5b600091825260209091206004909102018054600182015460028301546003909301546001600160a01b039283169450908216929091169084565b6103966103d1565b6001600160a01b0381166103c557604051631e4fbdf760e01b8152600060048201526024015b60405180910390fd5b6103ce816103fe565b50565b6000546001600160a01b031633146101f85760405163118cdaa760e01b81523360048201526024016103bc565b600080546001600160a01b038381166001600160a01b0319831681178455604051919092169283917f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09190a35050565b60006020828403121561046057600080fd5b81356001600160a01b038116811461047757600080fd5b9392505050565b60006020828403121561049057600080fd5b503591905056fea2646970667358221220351ef982ae7e7dd16abf35a60fb0957c411519068e2f20a4fbd5cdabb7ebfe5364736f6c63430008160033",
+  "deployedBytecode": "0x608060405234801561001057600080fd5b50600436106100a95760003560e01c8063b07cd20a11610071578063b07cd20a1461012f578063bc2f3fce14610142578063d264a80314610165578063e511015814610178578063f171d3971461018b578063f2fde38b146101d357600080fd5b80632bcc887b146100ae578063401406b0146100c4578063715018a6146100f75780638da5cb5b14610101578063a1b013711461011c575b600080fd5b6001546040519081526020015b60405180910390f35b6100e76100d236600461044e565b60036020526000908152604090205460ff1681565b60405190151581526020016100bb565b6100ff6101e6565b005b6000546040516001600160a01b0390911681526020016100bb565b6100ff61012a36600461044e565b6101fa565b6100ff61013d36600461044e565b61024e565b6100e761015036600461044e565b60026020526000908152604090205460ff1681565b6100ff61017336600461044e565b61029f565b6100ff61018636600461044e565b6102f0565b61019e61019936600461047e565b610344565b6040516100bb94939291906001600160a01b039485168152928416602084015292166040820152606081019190915260800190565b6100ff6101e136600461044e565b61038e565b6101ee6103d1565b6101f860006103fe565b565b6102026103d1565b6001600160a01b038116600081815260026020526040808220805460ff19166001179055517fc2d2a42749d1bf95699582a0b5e79ff36134e363d4010da324d00f47f3cce1bc9190a250565b6102566103d1565b6001600160a01b038116600081815260026020526040808220805460ff19169055517f7ccc68fd81a50aedaf9c3f6162fee38f8373797e5e258273058e20b8af46cbb39190a250565b6102a76103d1565b6001600160a01b038116600081815260036020526040808220805460ff19169055517fd85785d3bdeb1a8ffbfa72537288872243833ff4a74cc0534d7fa09ec0d1fec09190a250565b6102f86103d1565b6001600160a01b038116600081815260036020526040808220805460ff19166001179055517fb505541153a2077c0eec220d943878aa6c2fb9463d046b8c280efb99d2b51c999190a250565b6001818154811061035457600080fd5b600091825260209091206004909102018054600182015460028301546003909301546001600160a01b039283169450908216929091169084565b6103966103d1565b6001600160a01b0381166103c557604051631e4fbdf760e01b8152600060048201526024015b60405180910390fd5b6103ce816103fe565b50565b6000546001600160a01b031633146101f85760405163118cdaa760e01b81523360048201526024016103bc565b600080546001600160a01b038381166001600160a01b0319831681178455604051919092169283917f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09190a35050565b60006020828403121561046057600080fd5b81356001600160a01b038116811461047757600080fd5b9392505050565b60006020828403121561049057600080fd5b503591905056fea2646970667358221220351ef982ae7e7dd16abf35a60fb0957c411519068e2f20a4fbd5cdabb7ebfe5364736f6c63430008160033",
+  "linkReferences": {},
+  "deployedLinkReferences": {}
+}

@@ -1,0 +1,23 @@
+{
+  "phase1": {
+    "SystemConfig": "0xE6f69961Aa54831ee7Ab3F816Ec30Bcc2d545cC8",
+    "ComplianceRegistry": "0xdc2aA7852575ba4407bec4a0BfC2856d41C03110"
+  },
+  "phase2": {
+    "VaultProofNFT": "0xD24d41a847683a45A9989e39A3d6442B63C9A810",
+    "CollateralManager": "0x55a536da387D5cb52A59B9283AE2643f29E0B099",
+    "UnyUSDStablecoin": "0xE70fA70e2FeBF032BF70839baBC57fe2EcadaCfa",
+    "FractionalRWA": "0x0000000000000000000000000000000000000000"
+  },
+  "phase3": {
+    "XRPLAnchor": "0x0000000000000000000000000000000000000000",
+    "CrossChainBridge": "0x0000000000000000000000000000000000000000",
+    "ComplianceBridge": "0x0000000000000000000000000000000000000000"
+  },
+  "treasury": {
+    "UnykornTreasury": "0xb9FA1FD42E8C6767c04cE1765504249200824EB0",
+    "TreasuryReporter": "0x86145e86F6721934698c23d9a236C58DF8cEaB45",
+    "genesisVaultId": 0,
+    "initialReserves": "10000"
+  }
+}
