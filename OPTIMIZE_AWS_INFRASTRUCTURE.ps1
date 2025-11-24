@@ -10,8 +10,8 @@ param(
 )
 
 # Set AWS credentials
-$env:AWS_ACCESS_KEY_ID="AWS_ACCESS_KEY_ID_REDACTED"
-$env:AWS_SECRET_ACCESS_KEY="Db+zXtWcMLjnaM+9rwv6E0sfJpkotqCw0Rfy6Ih9"
+$env:AWS_ACCESS_KEY_ID="YOUR_AWS_ACCESS_KEY_ID"
+$env:AWS_SECRET_ACCESS_KEY="YOUR_AWS_SECRET_ACCESS_KEY"
 $env:AWS_DEFAULT_REGION=$Region
 
 Write-Host "`n╔══════════════════════════════════════════════════════════════════════════════╗" -ForegroundColor Cyan
