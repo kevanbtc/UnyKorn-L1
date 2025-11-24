@@ -1,0 +1,629 @@
+name: Unykorn RWA - CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      - '.vscode/**'
+  pull_request:
+    branches:
+      - main
+      - develop
+  workflow_dispatch:
+    inputs:
+      deploy_to_mainnet:
+        description: 'Deploy to Unykorn Mainnet (Chain ID: 1337)'
+        required: true
+        type: boolean
+        default: false
+      verify_contracts:
+        description: 'Verify contracts on Blockscout Explorer'
+        required: true
+        type: boolean
+        default: true
+
+env:
+  NODE_VERSION: '18.x'
+  SOLIDITY_VERSION: '0.8.28'
+  COVERAGE_THRESHOLD: 95
+  GAS_LIMIT_THRESHOLD: 8000000
+
+jobs:
+  # ================================================
+  # STAGE 1: Code Quality & Security Checks
+  # ================================================
+  lint-and-format:
+    name: 🔍 Lint & Format Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+      
+      - name: Install dependencies
+        run: npm ci
+      
+      - name: Run Solidity linter
+        run: npx solhint 'contracts/**/*.sol'
+      
+      - name: Run JavaScript linter
+        run: npx eslint . --ext .js,.ts
+      
+      - name: Check code formatting
+        run: npx prettier --check "**/*.{js,ts,sol,json,md}"
+      
+      - name: Validate package.json
+        run: npm run validate-package || echo "No validation script"
+
+  security-scan:
+    name: 🛡️ Security Vulnerability Scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+      
+      - name: Install dependencies
+        run: npm ci
+      
+      - name: Run npm audit
+        run: npm audit --audit-level=moderate || true
+      
+      - name: Setup Python (for security tools)
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      
+      - name: Install Slither
+        run: pip install slither-analyzer
+      
+      - name: Run Slither analysis
+        run: |
+          slither . --json slither-report.json || true
+          if [ -f slither-report.json ]; then
+            echo "✅ Slither analysis complete"
+            cat slither-report.json | jq '.results.detectors | length' | xargs -I {} echo "Found {} issues"
+          fi
+      
+      - name: Install Mythril
+        run: pip install mythril
+      
+      - name: Run Mythril analysis (sample contracts)
+        run: |
+          mkdir -p security-reports
+          myth analyze contracts/SystemConfig.sol --solv ${{ env.SOLIDITY_VERSION }} -o json > security-reports/mythril-systemconfig.json || true
+          myth analyze contracts/UnyUSDStablecoin.sol --solv ${{ env.SOLIDITY_VERSION }} -o json > security-reports/mythril-stablecoin.json || true
+          echo "✅ Mythril analysis complete"
+      
+      - name: Run MCP Security Scanner
+        run: |
+          cd mcp-server
+          npm install
+          node tools/security-scanner.js ../contracts/SystemConfig.sol SystemConfig > ../security-reports/mcp-security.json || true
+          cd ..
+      
+      - name: Upload security reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-reports
+          path: security-reports/
+          retention-days: 30
+
+  # ================================================
+  # STAGE 2: Build & Compilation
+  # ================================================
+  compile-contracts:
+    name: 🔨 Compile Smart Contracts
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: [lint-and-format]
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+      
+      - name: Install dependencies
+        run: npm ci
+      
+      - name: Compile contracts
+        run: npx hardhat compile
+      
+      - name: Check compilation artifacts
+        run: |
+          echo "📦 Compiled artifacts:"
+          ls -lh artifacts/contracts/
+          du -sh artifacts/
+      
+      - name: Validate contract sizes
+        run: |
+          npx hardhat size-contracts || echo "⚠️ Size check not configured"
+      
+      - name: Upload compilation artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: compilation-artifacts
+          path: |
+            artifacts/
+            cache/
+          retention-days: 7
+
+  # ================================================
+  # STAGE 3: Testing & Coverage
+  # ================================================
+  unit-tests:
+    name: 🧪 Unit Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: [compile-contracts]
+    
+    strategy:
+      matrix:
+        test-suite:
+          - rwa/system_config.spec.js
+          - rwa/compliance.spec.js
+          - rwa/vault_nft.spec.js
+          - rwa/collateral.spec.js
+          - rwa/stablecoin.spec.js
+          - rwa/fractional_rwa.spec.js
+          - rwa/rwa_end_to_end.spec.js
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+      
+      - name: Download compilation artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: compilation-artifacts
+      
+      - name: Install dependencies
+        run: npm ci
+      
+      - name: Run test suite - ${{ matrix.test-suite }}
+        run: npx hardhat test test/${{ matrix.test-suite }}
+        env:
+          REPORT_GAS: true
+      
+      - name: Save gas report
+        if: always()
+        run: |
+          if [ -f gas-report.txt ]; then
+            cp gas-report.txt gas-report-$(echo "${{ matrix.test-suite }}" | sed 's/\//-/g').txt
+          fi
+      
+      - name: Upload gas reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gas-reports-${{ strategy.job-index }}
+          path: gas-report-*.txt
+          retention-days: 30
+
+  coverage:
+    name: 📊 Test Coverage Analysis
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    needs: [compile-contracts]
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+      
+      - name: Download compilation artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: compilation-artifacts
+      
+      - name: Install dependencies
+        run: npm ci
+      
+      - name: Run coverage
+        run: npx hardhat coverage
+      
+      - name: Check coverage threshold
+        run: |
+          COVERAGE=$(cat coverage/coverage-summary.json | jq '.total.lines.pct')
+          echo "📊 Coverage: $COVERAGE%"
+          if (( $(echo "$COVERAGE < ${{ env.COVERAGE_THRESHOLD }}" | bc -l) )); then
+            echo "❌ Coverage $COVERAGE% is below threshold ${{ env.COVERAGE_THRESHOLD }}%"
+            exit 1
+          else
+            echo "✅ Coverage meets threshold"
+          fi
+      
+      - name: Upload coverage reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-reports
+          path: coverage/
+          retention-days: 30
+      
+      - name: Upload to Codecov
+        uses: codecov/codecov-action@v4
+        with:
+          files: ./coverage/lcov.info
+          flags: unittests
+          name: unykorn-rwa-coverage
+
+  # ================================================
+  # STAGE 4: Gas Optimization Analysis
+  # ================================================
+  gas-analysis:
+    name: ⛽ Gas Optimization Report
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: [unit-tests]
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+      
+      - name: Install dependencies
+        run: |
+          npm ci
+          cd mcp-server && npm install && cd ..
+      
+      - name: Run gas analysis
+        run: node scripts/gas-analysis.js
+      
+      - name: Check gas optimization report
+        run: |
+          if [ -f reports/gas-optimization-*.md ]; then
+            echo "✅ Gas analysis complete"
+            cat reports/gas-optimization-*.md | head -30
+          else
+            echo "❌ Gas analysis failed"
+            exit 1
+          fi
+      
+      - name: Upload gas reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: gas-analysis-reports
+          path: reports/
+          retention-days: 30
+      
+      - name: Comment PR with gas savings
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const report = fs.readFileSync('reports/gas-optimization-*.md', 'utf8');
+            const summary = report.split('---')[1];
+            
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: `## ⛽ Gas Optimization Report\n\n${summary}`
+            });
+
+  # ================================================
+  # STAGE 5: Simulation & Integration Tests
+  # ================================================
+  simulation-tests:
+    name: 🎭 Simulation Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: [unit-tests]
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+      
+      - name: Download compilation artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: compilation-artifacts
+      
+      - name: Install dependencies
+        run: npm ci
+      
+      - name: Run RWA flow simulation
+        run: npx hardhat run scripts/simulate/simulate_rwa_flow.js --network hardhat
+      
+      - name: Run stablecoin cycle simulation
+        run: npx hardhat run scripts/simulate/simulate_stablecoin_cycle.js --network hardhat
+      
+      - name: Run liquidation simulation
+        run: npx hardhat run scripts/simulate/simulate_liquidation.js --network hardhat
+      
+      - name: Save simulation logs
+        if: always()
+        run: |
+          mkdir -p simulation-logs
+          mv *.log simulation-logs/ 2>/dev/null || true
+      
+      - name: Upload simulation logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: simulation-logs
+          path: simulation-logs/
+          retention-days: 7
+
+  # ================================================
+  # STAGE 6: Deployment (Manual Trigger Only)
+  # ================================================
+  deploy-to-mainnet:
+    name: 🚀 Deploy to Unykorn Mainnet
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    needs: [security-scan, coverage, gas-analysis, simulation-tests]
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy_to_mainnet == true
+    environment:
+      name: unykorn-mainnet
+      url: http://3.226.97.70:8545
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+      
+      - name: Download compilation artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: compilation-artifacts
+      
+      - name: Install dependencies
+        run: npm ci
+      
+      - name: Configure deployment environment
+        run: |
+          echo "RPC_URL=http://3.226.97.70:8545" >> $GITHUB_ENV
+          echo "CHAIN_ID=1337" >> $GITHUB_ENV
+      
+      - name: Deploy contracts (sequential)
+        env:
+          PRIVATE_KEY: ${{ secrets.DEPLOYER_PRIVATE_KEY }}
+          RPC_URL: http://3.226.97.70:8545
+        run: |
+          echo "🚀 Starting sequential deployment..."
+          npx hardhat run scripts/deploy/00_setup.js --network unykorn
+          npx hardhat run scripts/deploy/01_deploy_SystemConfig.js --network unykorn
+          npx hardhat run scripts/deploy/02_deploy_ComplianceRegistry.js --network unykorn
+          npx hardhat run scripts/deploy/03_deploy_VaultProofNFT.js --network unykorn
+          npx hardhat run scripts/deploy/04_deploy_CollateralManager.js --network unykorn
+          npx hardhat run scripts/deploy/05_deploy_UnyUSDStablecoin.js --network unykorn
+          npx hardhat run scripts/deploy/06_deploy_FractionalRWA.js --network unykorn
+          npx hardhat run scripts/deploy/07_wire_SystemConfig.js --network unykorn
+          echo "✅ Deployment complete"
+      
+      - name: Save deployment addresses
+        run: |
+          if [ -f deployments/unykorn-mainnet.json ]; then
+            echo "✅ Deployment addresses saved"
+            cat deployments/unykorn-mainnet.json
+          else
+            echo "❌ Deployment addresses not found"
+            exit 1
+          fi
+      
+      - name: Upload deployment artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: deployment-artifacts
+          path: |
+            deployments/
+            artifacts/
+          retention-days: 90
+      
+      - name: Create deployment summary
+        run: |
+          cat > deployment-summary.md << EOF
+          # Unykorn RWA Deployment Summary
+          
+          **Date:** $(date)
+          **Network:** Unykorn Mainnet (Chain ID: 1337)
+          **RPC:** http://3.226.97.70:8545
+          **Deployer:** ${{ github.actor }}
+          **Commit:** ${{ github.sha }}
+          
+          ## Deployed Contracts
+          
+          \`\`\`json
+          $(cat deployments/unykorn-mainnet.json)
+          \`\`\`
+          
+          ## Next Steps
+          
+          1. Verify contracts on Blockscout Explorer
+          2. Run health checks
+          3. Monitor initial transactions
+          4. Update documentation with contract addresses
+          EOF
+          
+          cat deployment-summary.md >> $GITHUB_STEP_SUMMARY
+      
+      - name: Notify deployment success
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.repos.createCommitComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              commit_sha: context.sha,
+              body: '🚀 Contracts deployed to Unykorn Mainnet! See workflow artifacts for addresses.'
+            });
+
+  # ================================================
+  # STAGE 7: Contract Verification
+  # ================================================
+  verify-contracts:
+    name: ✅ Verify Contracts on Blockscout
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: [deploy-to-mainnet]
+    if: github.event_name == 'workflow_dispatch' && inputs.verify_contracts == true
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+      
+      - name: Download deployment artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: deployment-artifacts
+      
+      - name: Install dependencies
+        run: npm ci
+      
+      - name: Verify all contracts
+        env:
+          BLOCKSCOUT_URL: ${{ secrets.BLOCKSCOUT_URL }}
+          BLOCKSCOUT_API_KEY: ${{ secrets.BLOCKSCOUT_API_KEY }}
+        run: |
+          node scripts/blockscout-integration.js verify-all
+      
+      - name: Health check
+        env:
+          BLOCKSCOUT_URL: ${{ secrets.BLOCKSCOUT_URL }}
+        run: |
+          node scripts/blockscout-integration.js health
+      
+      - name: Upload verification logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification-logs
+          path: logs/
+          retention-days: 30
+
+  # ================================================
+  # STAGE 8: Post-Deployment Monitoring
+  # ================================================
+  post-deployment-checks:
+    name: 🔍 Post-Deployment Health Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: [verify-contracts]
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy_to_mainnet == true
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+      
+      - name: Download deployment artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: deployment-artifacts
+      
+      - name: Install dependencies
+        run: npm ci
+      
+      - name: Run health checks
+        run: |
+          echo "🔍 Running post-deployment health checks..."
+          
+          # Check RPC connectivity
+          curl -X POST http://3.226.97.70:8545 \
+            -H "Content-Type: application/json" \
+            -d '{"jsonrpc":"2.0","method":"eth_blockNumber","params":[],"id":1}'
+          
+          # Verify contract deployments
+          node scripts/blockscout-integration.js health
+          
+          echo "✅ Health checks passed"
+      
+      - name: Monitor initial events
+        env:
+          BLOCKSCOUT_URL: ${{ secrets.BLOCKSCOUT_URL }}
+        run: |
+          timeout 30s node scripts/blockscout-integration.js monitor || true
+      
+      - name: Create monitoring dashboard link
+        run: |
+          echo "📊 Monitoring Dashboard: http://3.226.97.70:8545" >> $GITHUB_STEP_SUMMARY
+          echo "📊 Block Explorer: ${BLOCKSCOUT_URL}" >> $GITHUB_STEP_SUMMARY
+
+  # ================================================
+  # STAGE 9: Notification
+  # ================================================
+  notify-completion:
+    name: 📢 Notify Completion
+    runs-on: ubuntu-latest
+    if: always()
+    needs: [post-deployment-checks]
+    
+    steps:
+      - name: Notify success or failure
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const status = '${{ job.status }}' === 'success' ? '✅ Success' : '❌ Failed';
+            if (context.payload.pull_request) {
+              github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body: `## CI/CD Pipeline ${status}\n\nWorkflow completed. Check artifacts for details.`
+              });
+            }

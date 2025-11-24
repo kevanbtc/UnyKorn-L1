@@ -1,0 +1,24 @@
+﻿{
+    "timestamp":  "2025-11-24T10:38:16.1355909-05:00",
+    "rpc":  "https://rpc.unykorn.org",
+    "duration_seconds":  120,
+    "sample_interval":  10,
+    "sample_count":  12,
+    "statistics":  {
+                       "mean_blocks_per_sec":  0.0667,
+                       "min":  0,
+                       "stddev":  0.0471,
+                       "median_blocks_per_sec":  0.1,
+                       "max":  0.1
+                   },
+    "tolerance":  {
+                      "upper_bound":  0.1609,
+                      "lower_bound":  0,
+                      "sigma":  2
+                  },
+    "interpretation":  {
+                           "expected_range":  "0 - 0.16 blocks/sec",
+                           "confidence":  "95% (2 sigma)",
+                           "note":  "Rates outside this range indicate anomalies"
+                       }
+}

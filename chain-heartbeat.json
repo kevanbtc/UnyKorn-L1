@@ -1,0 +1,12 @@
+﻿{
+    "timestamp":  "2025-11-24T10:52:03.7423363-05:00",
+    "check":  3,
+    "status":  "HEALTHY",
+    "reason":  "NORMAL",
+    "block_height":  18105,
+    "block_delta":  1,
+    "blocks_per_sec":  0.0667,
+    "expected_rate":  0.0667,
+    "deviation_percent":  0.0,
+    "within_tolerance":  true
+}

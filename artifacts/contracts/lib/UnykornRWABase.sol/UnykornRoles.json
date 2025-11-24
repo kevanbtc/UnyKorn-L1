@@ -1,0 +1,128 @@
+{
+  "_format": "hh-sol-artifact-1",
+  "contractName": "UnykornRoles",
+  "sourceName": "contracts/lib/UnykornRWABase.sol",
+  "abi": [
+    {
+      "inputs": [],
+      "name": "ADMIN_ROLE",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "BURNER_ROLE",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "COLLATERAL_MANAGER_ROLE",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "COMPLIANCE_ROLE",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "LIQUIDATOR_ROLE",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "MINTER_ROLE",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "NOTARY_ROLE",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "ORACLE_ROLE",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "PAUSER_ROLE",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ],
+  "bytecode": "0x61024961003a600b82828239805160001a60731461002d57634e487b7160e01b600052600060045260246000fd5b30600052607381538281f3fe730000000000000000000000000000000000000000301460806040526004361061009d5760003560e01c80632e718ab7116100705780632e718ab71461015057806375b238fc14610177578063c48b0baa1461019e578063d5391393146101c5578063e63ab1e9146101ec57600080fd5b8063062d3bd7146100a257806307e2cea5146100db57806316d8887a14610102578063282c51f314610129575b600080fd5b6100c97f442a94f1a1fac79af32856af2a64f63648cfa2ef3b98610a5bb7cbec4cee698581565b60405190815260200160405180910390f35b6100c97f68e79a7bf1e0bc45d0a330c573bc367f9cf464fd326078812f301165fbda4ef181565b6100c97f5e17fc5225d4a099df75359ce1f405503ca79498a8dc46a7d583235a0ee45c1681565b6100c97f3c11d16cbaffd01df69ce1c404f6340ee057498f5f00246190ea54220576a84881565b6100c97f85e8f2d6819d6b24108062d87ea08f54651bcb8960d98062d3faf96e7873b8b981565b6100c97fa49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c2177581565b6100c97f014df5ee2861d7f34562399ffa112fc59b51f810d2b875c3609ba0c31ac873d081565b6100c97f9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a681565b6100c97f65d7a28e3265b37a6474929f336521b332c1681b933f6cb9f3376673440d862a8156fea26469706673582212208e491caa0d57c3abb961f7707991f1b52914000e2329c8e711d7955f1384467964736f6c63430008160033",
+  "deployedBytecode": "0x730000000000000000000000000000000000000000301460806040526004361061009d5760003560e01c80632e718ab7116100705780632e718ab71461015057806375b238fc14610177578063c48b0baa1461019e578063d5391393146101c5578063e63ab1e9146101ec57600080fd5b8063062d3bd7146100a257806307e2cea5146100db57806316d8887a14610102578063282c51f314610129575b600080fd5b6100c97f442a94f1a1fac79af32856af2a64f63648cfa2ef3b98610a5bb7cbec4cee698581565b60405190815260200160405180910390f35b6100c97f68e79a7bf1e0bc45d0a330c573bc367f9cf464fd326078812f301165fbda4ef181565b6100c97f5e17fc5225d4a099df75359ce1f405503ca79498a8dc46a7d583235a0ee45c1681565b6100c97f3c11d16cbaffd01df69ce1c404f6340ee057498f5f00246190ea54220576a84881565b6100c97f85e8f2d6819d6b24108062d87ea08f54651bcb8960d98062d3faf96e7873b8b981565b6100c97fa49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c2177581565b6100c97f014df5ee2861d7f34562399ffa112fc59b51f810d2b875c3609ba0c31ac873d081565b6100c97f9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a681565b6100c97f65d7a28e3265b37a6474929f336521b332c1681b933f6cb9f3376673440d862a8156fea26469706673582212208e491caa0d57c3abb961f7707991f1b52914000e2329c8e711d7955f1384467964736f6c63430008160033",
+  "linkReferences": {},
+  "deployedLinkReferences": {}
+}

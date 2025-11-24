@@ -1,0 +1,8 @@
+{
+  "backend": "rpc",
+  "apiLevel": 0,
+  "erigonURL": "http://unykorn-besu-validator-1:8545",
+  "beaconAPI": "",
+  "assetsURLPrefix": "",
+  "experimental": ""
+}

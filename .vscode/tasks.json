@@ -1,0 +1,64 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start Cloudflare Tunnel",
+      "type": "shell",
+      "command": "cloudflared",
+      "args": [
+        "tunnel",
+        "--no-autoupdate",
+        "run",
+        "--token",
+        "${env:CLOUDFLARE_TUNNEL_TOKEN}"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "runOptions": {
+        "runOn": "default"
+      }
+    },
+    {
+      "label": "Start Cloudflare Tunnel (Config File)",
+      "type": "shell",
+      "command": "cloudflared",
+      "args": [
+        "tunnel",
+        "--config",
+        "${workspaceFolder}/cloudflare-tunnel.yml",
+        "run",
+        "unykorn-mainnet"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Check Mainnet Status",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-Command",
+        "$rpc='http://3.226.97.70:8545'; $block=[Convert]::ToInt32(((Invoke-WebRequest -Uri $rpc -Method POST -Headers @{'Content-Type'='application/json'} -Body '{\"jsonrpc\":\"2.0\",\"method\":\"eth_blockNumber\",\"params\":[],\"id\":1}' -UseBasicParsing).Content | ConvertFrom-Json).result, 16); Write-Host \"Block: $block\" -ForegroundColor Green"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Deploy Validators to AWS",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/DEPLOY_FULL_VALIDATOR_NETWORK.ps1"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+Contract,Priority,Lines of Code,Total Savings (gas),Opportunities Count,Status
+"CollateralManager","HIGH",716,157700,14,"NEEDS_REVIEW"
+"ComplianceRegistry","MEDIUM",721,145100,19,"NEEDS_REVIEW"
+"FractionalRWA","HIGH",751,14700,5,"NEEDS_REVIEW"
+"UnykornRWABase","LOW",376,262100,4,"NEEDS_REVIEW"
+"SystemConfig","LOW",610,14700,2,"NEEDS_REVIEW"
+"UnyUSDStablecoin","HIGH",540,28400,5,"NEEDS_REVIEW"
+"VaultProofNFT","MEDIUM",621,42000,6,"NEEDS_REVIEW"

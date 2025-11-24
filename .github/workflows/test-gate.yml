@@ -1,0 +1,63 @@
+name: Test Gate
+
+on:
+  pull_request:
+    branches: [main, production]
+  push:
+    branches: [main, production]
+
+jobs:
+  test-verification:
+    runs-on: windows-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+      
+      - name: Install dependencies
+        run: npm ci
+      
+      - name: Run test suite
+        run: |
+          pwsh -File scripts/Generate-TestStatus.ps1
+      
+      - name: Verify test results
+        run: |
+          $status = Get-Content test-status.json -Raw | ConvertFrom-Json
+          
+          Write-Host "========================================" -ForegroundColor Cyan
+          Write-Host "TEST GATE VERIFICATION" -ForegroundColor Cyan
+          Write-Host "========================================" -ForegroundColor Cyan
+          Write-Host ""
+          Write-Host "Status:    $($status.status)" -ForegroundColor $(if ($status.status -eq "PRODUCTION_READY") { "Green" } else { "Red" })
+          Write-Host "Passing:   $($status.stats.passing)" -ForegroundColor Green
+          Write-Host "Pending:   $($status.stats.pending)" -ForegroundColor Yellow
+          Write-Host "Failing:   $($status.stats.failing)" -ForegroundColor $(if ($status.stats.failing -eq 0) { "Green" } else { "Red" })
+          Write-Host "Pass Rate: $($status.stats.passRate)" -ForegroundColor $(if ($status.stats.failing -eq 0) { "Green" } else { "Red" })
+          Write-Host ""
+          
+          if ($status.stats.failing -gt 0) {
+            Write-Host "========================================" -ForegroundColor Red
+            Write-Host "BLOCKED: $($status.stats.failing) test(s) failing" -ForegroundColor Red
+            Write-Host "========================================" -ForegroundColor Red
+            Write-Error "Cannot merge to protected branch with failing tests"
+            exit 1
+          }
+          
+          Write-Host "========================================" -ForegroundColor Green
+          Write-Host "PASS: All tests passing" -ForegroundColor Green
+          Write-Host "========================================" -ForegroundColor Green
+      
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v3
+        with:
+          name: test-status
+          path: test-status.json
+          retention-days: 30

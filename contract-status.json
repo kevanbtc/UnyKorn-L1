@@ -1,0 +1,10 @@
+﻿{
+    "timestamp":  "2025-11-24T10:18:26.3173563-05:00",
+    "network":  "hardhat",
+    "rpc":  "http://localhost:8545",
+    "status":  "NO_DEPLOYMENT",
+    "contracts":  [
+
+                  ],
+    "note":  "Run deployment script to populate contract addresses"
+}

@@ -1,0 +1,299 @@
+{
+  "dashboard": {
+    "title": "Unykorn RWA Platform",
+    "tags": ["blockchain", "ethereum", "unykorn", "rwa"],
+    "timezone": "browser",
+    "schemaVersion": 38,
+    "version": 1,
+    "refresh": "30s",
+    "panels": [
+      {
+        "id": 1,
+        "type": "stat",
+        "title": "Current Block Height",
+        "targets": [
+          {
+            "expr": "eth_block_number",
+            "legendFormat": "Block"
+          }
+        ],
+        "gridPos": {"h": 4, "w": 4, "x": 0, "y": 0},
+        "fieldConfig": {
+          "defaults": {
+            "unit": "none",
+            "decimals": 0,
+            "color": {"mode": "thresholds"},
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {"value": 0, "color": "green"}
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": 2,
+        "type": "stat",
+        "title": "Block Time (avg 5m)",
+        "targets": [
+          {
+            "expr": "rate(eth_block_timestamp[5m])",
+            "legendFormat": "Seconds"
+          }
+        ],
+        "gridPos": {"h": 4, "w": 4, "x": 4, "y": 0},
+        "fieldConfig": {
+          "defaults": {
+            "unit": "s",
+            "decimals": 2,
+            "color": {"mode": "thresholds"},
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {"value": 0, "color": "green"},
+                {"value": 13, "color": "yellow"},
+                {"value": 15, "color": "red"}
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": 3,
+        "type": "stat",
+        "title": "Gas Price (Gwei)",
+        "targets": [
+          {
+            "expr": "eth_gas_price / 1000000000",
+            "legendFormat": "Gwei"
+          }
+        ],
+        "gridPos": {"h": 4, "w": 4, "x": 8, "y": 0},
+        "fieldConfig": {
+          "defaults": {
+            "unit": "none",
+            "decimals": 2,
+            "color": {"mode": "thresholds"},
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {"value": 0, "color": "green"},
+                {"value": 50, "color": "yellow"},
+                {"value": 100, "color": "red"}
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": 4,
+        "type": "stat",
+        "title": "Total Value Locked (USD)",
+        "targets": [
+          {
+            "expr": "contract_total_value_locked",
+            "legendFormat": "TVL"
+          }
+        ],
+        "gridPos": {"h": 4, "w": 4, "x": 12, "y": 0},
+        "fieldConfig": {
+          "defaults": {
+            "unit": "currencyUSD",
+            "decimals": 2,
+            "color": {"mode": "thresholds"},
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {"value": 0, "color": "red"},
+                {"value": 1000000, "color": "yellow"},
+                {"value": 10000000, "color": "green"}
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": 5,
+        "type": "timeseries",
+        "title": "Block Production Rate",
+        "targets": [
+          {
+            "expr": "rate(eth_block_number[1m])",
+            "legendFormat": "Blocks/sec"
+          }
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 4}
+      },
+      {
+        "id": 6,
+        "type": "timeseries",
+        "title": "Transaction Volume",
+        "targets": [
+          {
+            "expr": "rate(eth_transaction_count[5m])",
+            "legendFormat": "Tx/sec"
+          }
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 4}
+      },
+      {
+        "id": 7,
+        "type": "timeseries",
+        "title": "Contract Events by Type",
+        "targets": [
+          {
+            "expr": "rate(contract_events_total[5m])",
+            "legendFormat": "{{event_type}}"
+          }
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 12},
+        "fieldConfig": {
+          "defaults": {
+            "custom": {
+              "stacking": {"mode": "normal"}
+            }
+          }
+        }
+      },
+      {
+        "id": 8,
+        "type": "timeseries",
+        "title": "Gas Usage by Contract",
+        "targets": [
+          {
+            "expr": "rate(contract_gas_used_total[5m])",
+            "legendFormat": "{{contract}}"
+          }
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 12}
+      },
+      {
+        "id": 9,
+        "type": "table",
+        "title": "Contract Health Status",
+        "targets": [
+          {
+            "expr": "contract_paused_status",
+            "format": "table",
+            "instant": true
+          }
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 20},
+        "transformations": [
+          {
+            "id": "organize",
+            "options": {
+              "excludeByName": {"Time": true},
+              "indexByName": {},
+              "renameByName": {
+                "contract": "Contract",
+                "Value": "Status"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": 10,
+        "type": "piechart",
+        "title": "Transaction Success Rate",
+        "targets": [
+          {
+            "expr": "sum(rate(contract_transaction_success_total[1h]))",
+            "legendFormat": "Success"
+          },
+          {
+            "expr": "sum(rate(contract_transaction_failures_total[1h]))",
+            "legendFormat": "Failed"
+          }
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 20}
+      },
+      {
+        "id": 11,
+        "type": "timeseries",
+        "title": "Collateral Ratio",
+        "targets": [
+          {
+            "expr": "contract_collateral_ratio",
+            "legendFormat": "{{loan_id}}"
+          }
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 28},
+        "fieldConfig": {
+          "defaults": {
+            "custom": {
+              "lineWidth": 2
+            },
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {"value": 0, "color": "red"},
+                {"value": 1.2, "color": "yellow"},
+                {"value": 1.5, "color": "green"}
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": 12,
+        "type": "timeseries",
+        "title": "Stablecoin Supply vs Cap",
+        "targets": [
+          {
+            "expr": "contract_total_supply{contract=\"UnyUSDStablecoin\"}",
+            "legendFormat": "Supply"
+          },
+          {
+            "expr": "contract_supply_cap{contract=\"UnyUSDStablecoin\"}",
+            "legendFormat": "Cap"
+          }
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 28}
+      },
+      {
+        "id": 13,
+        "type": "logs",
+        "title": "Recent Contract Events",
+        "targets": [
+          {
+            "expr": "{job=\"contract-health\"} |= \"event\""
+          }
+        ],
+        "gridPos": {"h": 8, "w": 24, "x": 0, "y": 36}
+      }
+    ],
+    "annotations": {
+      "list": [
+        {
+          "name": "Deployments",
+          "datasource": "Prometheus",
+          "enable": true,
+          "iconColor": "green",
+          "expr": "changes(contract_deployment_timestamp[1m]) > 0"
+        },
+        {
+          "name": "Alerts",
+          "datasource": "Prometheus",
+          "enable": true,
+          "iconColor": "red",
+          "expr": "ALERTS{alertstate=\"firing\"}"
+        }
+      ]
+    },
+    "templating": {
+      "list": [
+        {
+          "name": "contract",
+          "type": "query",
+          "datasource": "Prometheus",
+          "query": "label_values(contract_events_total, contract)",
+          "multi": true,
+          "includeAll": true
+        }
+      ]
+    }
+  }
+}
