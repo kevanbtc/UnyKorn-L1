@@ -1,14 +1,33 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { ethers } from 'ethers';
-import tldConfig from '../../config/tlds.json';
+import fs from 'fs';
+import path from 'path';
 
-const RPC_URL = process.env.NEXT_PUBLIC_RPC_URL || 'https://rpc.unykorn.org';
-const REGISTRY_ADDRESS = process.env.NEXT_PUBLIC_TLD_REGISTRY || '0x0000000000000000000000000000000000000000';
+const RPC_URL = process.env.NEXT_PUBLIC_RPC_URL || 'http://3.226.97.70:8545';
+const REGISTRY_ADDRESS = process.env.NEXT_PUBLIC_TLD_REGISTRY || '0x0000000000000000000000000000000000001337';
 
 const REGISTRY_ABI = [
   'function getTldByLabel(string) view returns (tuple(uint256 tldId, string label, string category, address masterOwner, uint256 maxFranchises, uint256 franchisesIssued, bool active, bool premium))',
   'function getFranchiseStats(uint256) view returns (uint256 issued, uint256 max, uint256 available, bool canIssue)',
 ];
+
+// Load enhanced TLD data with contract addresses
+function loadTLDData() {
+  try {
+    const explorerConfigPath = path.join(process.cwd(), '..', 'explorer', 'config', 'tlds-with-contracts.json');
+    const regularConfigPath = path.join(process.cwd(), '..', 'config', 'tlds.json');
+    
+    if (fs.existsSync(explorerConfigPath)) {
+      return JSON.parse(fs.readFileSync(explorerConfigPath, 'utf-8'));
+    } else if (fs.existsSync(regularConfigPath)) {
+      return JSON.parse(fs.readFileSync(regularConfigPath, 'utf-8'));
+    }
+    return [];
+  } catch (error) {
+    console.error('Error loading TLD data:', error);
+    return [];
+  }
+}
 
 export default async function handler(
   req: NextApiRequest,
@@ -22,7 +41,7 @@ export default async function handler(
     const { category, status, premium } = req.query;
 
     // Start with config data
-    let tlds = [...tldConfig];
+    let tlds = loadTLDData();
 
     // Filter by category
     if (category && category !== 'all') {

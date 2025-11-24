@@ -1,0 +1,183 @@
+[
+  {
+    "label": ".oil",
+    "symbol": "OIL",
+    "chainId": 1337,
+    "rootContract": "0x0000000000000000000000000000000000010001",
+    "registryContract": "0x0000000000000000000000000000000000001337",
+    "category": "energy",
+    "status": "sold",
+    "premium": true,
+    "maxFranchises": 25,
+    "franchisesIssued": 3,
+    "description": "Oil & Gas tokenization and carbon credit trading ecosystem",
+    "explorerUrl": "https://scan.unykorn.org/address/0x0000000000000000000000000000000000010001",
+    "owner": "Houston Energy Consortium",
+    "activeFranchises": [
+      {
+        "name": "Houston Energy Hub",
+        "region": "Texas Gulf Coast",
+        "operator": "TBD"
+      },
+      {
+        "name": "Midwest Distribution Network",
+        "region": "Midwest US",
+        "operator": "TBD"
+      },
+      {
+        "name": "West Coast Logistics",
+        "region": "California",
+        "operator": "TBD"
+      }
+    ]
+  },
+  {
+    "label": ".gold",
+    "symbol": "GOLD",
+    "chainId": 1337,
+    "rootContract": "0x0000000000000000000000000000000000010002",
+    "registryContract": "0x0000000000000000000000000000000000001337",
+    "category": "finance",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 20,
+    "franchisesIssued": 0,
+    "description": "Gold-backed digital assets and precious metals trading",
+    "explorerUrl": "https://scan.unykorn.org/address/0x0000000000000000000000000000000000010002",
+    "owner": null
+  },
+  {
+    "label": ".real",
+    "symbol": "REAL",
+    "chainId": 1337,
+    "rootContract": "0x0000000000000000000000000000000000010003",
+    "registryContract": "0x0000000000000000000000000000000000001337",
+    "category": "real-estate",
+    "status": "sold",
+    "premium": true,
+    "maxFranchises": 150,
+    "franchisesIssued": 5,
+    "description": "Real estate tokenization and fractional property ownership",
+    "explorerUrl": "https://scan.unykorn.org/address/0x0000000000000000000000000000000000010003",
+    "owner": "PropChain Global",
+    "activeFranchises": [
+      {
+        "name": "Manhattan Luxury Properties",
+        "region": "New York City",
+        "operator": "TBD"
+      }
+    ]
+  },
+  {
+    "label": ".agent",
+    "symbol": "AGENT",
+    "chainId": 1337,
+    "rootContract": "0x0000000000000000000000000000000000010004",
+    "registryContract": "0x0000000000000000000000000000000000001337",
+    "category": "tech",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 100,
+    "franchisesIssued": 0,
+    "description": "AI agent identity and autonomous agent ecosystem",
+    "explorerUrl": "https://scan.unykorn.org/address/0x0000000000000000000000000000000000010004",
+    "owner": null
+  },
+  {
+    "label": ".private",
+    "symbol": "PRIV",
+    "chainId": 1337,
+    "rootContract": "0x0000000000000000000000000000000000010005",
+    "registryContract": "0x0000000000000000000000000000000000001337",
+    "category": "privacy",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 50,
+    "franchisesIssued": 0,
+    "description": "Privacy-first identity and confidential transactions",
+    "explorerUrl": "https://scan.unykorn.org/address/0x0000000000000000000000000000000000010005",
+    "owner": null
+  },
+  {
+    "label": ".3",
+    "symbol": "THREE",
+    "chainId": 1337,
+    "rootContract": "0x0000000000000000000000000000000000010006",
+    "registryContract": "0x0000000000000000000000000000000000001337",
+    "category": "identity",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 30,
+    "franchisesIssued": 0,
+    "description": "3-character premium domain namespace",
+    "explorerUrl": "https://scan.unykorn.org/address/0x0000000000000000000000000000000000010006",
+    "owner": null
+  },
+  {
+    "label": ".ai",
+    "symbol": "AI",
+    "chainId": 1337,
+    "rootContract": "0x0000000000000000000000000000000000010007",
+    "registryContract": "0x0000000000000000000000000000000000001337",
+    "category": "tech",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 50,
+    "franchisesIssued": 0,
+    "description": "Artificial Intelligence & Machine Learning vertical",
+    "explorerUrl": "https://scan.unykorn.org/address/0x0000000000000000000000000000000000010007",
+    "owner": null
+  },
+  {
+    "label": ".sports",
+    "symbol": "SPORTS",
+    "chainId": 1337,
+    "rootContract": "0x0000000000000000000000000000000000010008",
+    "registryContract": "0x0000000000000000000000000000000000001337",
+    "category": "sports",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 100,
+    "franchisesIssued": 0,
+    "description": "Sports franchises, teams, and athlete partnerships",
+    "explorerUrl": "https://scan.unykorn.org/address/0x0000000000000000000000000000000000010008",
+    "owner": null
+  },
+  {
+    "label": ".nil",
+    "symbol": "NIL",
+    "chainId": 1337,
+    "rootContract": "0x0000000000000000000000000000000000010009",
+    "registryContract": "0x0000000000000000000000000000000000001337",
+    "category": "sports",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 75,
+    "franchisesIssued": 1,
+    "description": "Name, Image, Likeness - College athlete monetization platform",
+    "explorerUrl": "https://scan.unykorn.org/address/0x0000000000000000000000000000000000010009",
+    "owner": null,
+    "activeFranchises": [
+      {
+        "name": "Atlanta NIL Agency",
+        "region": "Southeast US",
+        "operator": "TBD"
+      }
+    ]
+  },
+  {
+    "label": ".health",
+    "symbol": "HEALTH",
+    "chainId": 1337,
+    "rootContract": "0x000000000000000000000000000000000001000A",
+    "registryContract": "0x0000000000000000000000000000000000001337",
+    "category": "healthcare",
+    "status": "available",
+    "premium": true,
+    "maxFranchises": 60,
+    "franchisesIssued": 0,
+    "description": "Healthcare records, insurance, and medical identity",
+    "explorerUrl": "https://scan.unykorn.org/address/0x000000000000000000000000000000000001000A",
+    "owner": null
+  }
+]

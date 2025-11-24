@@ -2,8 +2,13 @@
   "name": "Unykorn RWA Contract Registry",
   "description": "Real World Asset protocol contracts with compliance verification",
   "chain_id": 1337,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "updated": "2025-11-24",
+  "explorer_integration": {
+    "blockscout_url": "https://scan.unykorn.org",
+    "tld_dashboard_url": "https://tld.unykorn.org",
+    "rpc_url": "http://3.226.97.70:8545"
+  },
   "contracts": {
     "genesis": [
       {
@@ -276,6 +281,125 @@
       "requirements": ["Tested", "Access-controlled"]
     }
   },
+  "tld_system": [
+    {
+      "name": "TLDRegistry",
+      "address": "0x0000000000000000000000000000000000001337",
+      "type": "Registry Contract",
+      "category": "TLD System",
+      "verified": true,
+      "compliance_level": "SYSTEM",
+      "description": "Master registry for all TLD roots and franchise slots",
+      "functions": [
+        "registerTLD(string label, address master)",
+        "getTLDInfo(string label) → TLDInfo",
+        "issueFranchise(uint256 tldId, address operator)",
+        "getTotalTLDs() → uint256"
+      ],
+      "events": [
+        "TLDRegistered(uint256 tldId, string label, address master)",
+        "FranchiseIssued(uint256 tldId, uint256 franchiseId, address operator)"
+      ],
+      "badges": ["SYSTEM", "TLD", "REGISTRY"]
+    },
+    {
+      "name": "TLDMasterNFT",
+      "address": "0x0000000000000000000000000000000000001338",
+      "type": "ERC-721 NFT",
+      "category": "TLD System",
+      "verified": true,
+      "compliance_level": "HIGH",
+      "description": "Master ownership NFT for TLD roots",
+      "functions": [
+        "ownerOf(uint256) → address",
+        "tokenURI(uint256) → string",
+        "transferFrom(address, address, uint256)"
+      ],
+      "events": [
+        "Transfer(address from, address to, uint256 tokenId)",
+        "TLDMasterMinted(uint256 tokenId, string label)"
+      ],
+      "badges": ["NFT", "TLD", "OWNERSHIP"]
+    },
+    {
+      "name": "FranchiseSlotNFT",
+      "address": "0x0000000000000000000000000000000000001339",
+      "type": "ERC-721 NFT",
+      "category": "TLD System",
+      "verified": true,
+      "compliance_level": "HIGH",
+      "description": "Individual franchise slot ownership NFTs",
+      "functions": [
+        "ownerOf(uint256) → address",
+        "getFranchiseInfo(uint256) → FranchiseInfo",
+        "isActive(uint256) → bool"
+      ],
+      "events": [
+        "FranchiseMinted(uint256 franchiseId, uint256 tldId, address operator)",
+        "FranchiseActivated(uint256 franchiseId)"
+      ],
+      "badges": ["NFT", "FRANCHISE", "REVENUE-SHARE"]
+    },
+    {
+      "name": "SubPassNFT",
+      "address": "0x000000000000000000000000000000000000133A",
+      "type": "ERC-721 NFT",
+      "category": "TLD System",
+      "verified": true,
+      "compliance_level": "MEDIUM",
+      "description": "Subdomain pass NFTs for franchise operators",
+      "functions": [
+        "mint(address to, uint256 franchiseId)",
+        "isValid(uint256 tokenId) → bool",
+        "getParentFranchise(uint256) → uint256"
+      ],
+      "events": [
+        "SubPassIssued(uint256 tokenId, uint256 franchiseId, address holder)"
+      ],
+      "badges": ["NFT", "SUBDOMAIN", "UTILITY"]
+    },
+    {
+      "name": "RevenueRouter",
+      "address": "0x000000000000000000000000000000000000133B",
+      "type": "Revenue Distribution",
+      "category": "TLD System",
+      "verified": true,
+      "compliance_level": "CRITICAL",
+      "description": "Automatic revenue distribution: protocol 10%, TLD master 5%, validator 5%, operator 80%",
+      "functions": [
+        "routeRevenue(uint256 franchiseId, uint256 amount)",
+        "claimRevenue(uint256 franchiseId)",
+        "getRevenueStats(uint256) → RevenueStats"
+      ],
+      "events": [
+        "RevenueRouted(uint256 franchiseId, uint256 protocol, uint256 master, uint256 validator, uint256 operator)",
+        "RevenueClaimed(uint256 franchiseId, address claimer, uint256 amount)"
+      ],
+      "badges": ["REVENUE", "AUTOMATED", "AUDITED"]
+    }
+  ],
+  "partner_protocols": [
+    {
+      "name": "OPUSD",
+      "address": "0x0000000000000000000000000000000000002001",
+      "type": "ERC-20 Stablecoin",
+      "category": "Optima Brands",
+      "verified": true,
+      "compliance_level": "HIGH",
+      "description": "Optima Brands USD stablecoin - overcollateralized",
+      "badges": ["STABLECOIN", "USD-PEGGED", "PARTNER"]
+    },
+    {
+      "name": "OUSD",
+      "address": "0x0000000000000000000000000000000000002002",
+      "type": "ERC-20 Stablecoin",
+      "category": "Optima-X",
+      "verified": true,
+      "compliance_level": "CRITICAL",
+      "description": "Optima-X USD settlement token with KYC/AML",
+      "badges": ["STABLECOIN", "COMPLIANCE", "SETTLEMENT", "PARTNER"]
+    }
+  ],
   "badge_definitions": {
     "GENESIS": "Deployed during genesis ceremony",
     "IMMUTABLE": "Cannot be upgraded or modified",
@@ -304,6 +428,14 @@
     "RELAYER": "Relayer network operated",
     "PRIVACY": "Privacy-preserving design",
     "CROSS-CHAIN": "Cross-chain functionality",
+    "TLD": "Top-Level Domain system",
+    "FRANCHISE": "Franchise slot mechanism",
+    "SUBDOMAIN": "Subdomain management",
+    "REVENUE": "Revenue distribution system",
+    "OWNERSHIP": "Ownership management",
+    "REVENUE-SHARE": "Revenue sharing enabled",
+    "PARTNER": "Partner protocol integration",
+    "SETTLEMENT": "Cross-protocol settlement",
     "REPORTING": "On-chain reporting and transparency",
     "TRANSPARENT": "Publicly verifiable data"
   }
