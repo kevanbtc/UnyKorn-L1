@@ -1,0 +1,650 @@
+{
+  "metadata": {
+    "generatedAt": "2025-11-24T12:32:29.714Z",
+    "totalContracts": 7,
+    "totalPotentialSavings": 664700,
+    "version": "1.0.0"
+  },
+  "summary": {
+    "byPriority": {
+      "high": 3,
+      "medium": 2,
+      "low": 2
+    },
+    "savingsByPriority": {
+      "high": 200800,
+      "medium": 187100,
+      "low": 276800
+    }
+  },
+  "results": [
+    {
+      "contract": "CollateralManager",
+      "priority": "HIGH",
+      "path": "C:\\Users\\Kevan\\Projects\\Crypto\\unykorn-mainnet-1337\\contracts\\CollateralManager.sol",
+      "linesOfCode": 716,
+      "fileSize": 26579,
+      "analysis": {
+        "contractName": {
+          "threshold": 500,
+          "includeMinorOptimizations": true
+        },
+        "contractPath": "inline",
+        "timestamp": "2025-11-24T12:32:29.680Z",
+        "totalPotentialSavings": 157700,
+        "opportunities": [
+          {
+            "type": "storage-packing",
+            "severity": "medium",
+            "location": "struct LoanPosition",
+            "description": "Storage slot optimization possible in struct LoanPosition",
+            "recommendation": "Use smaller uint types (uint96, uint64, uint32) where possible to pack multiple variables into single storage slots",
+            "estimatedSavings": 80000,
+            "example": "// Instead of:\nstruct LoanPosition {\n  uint256 field1;\n  uint256 field2;\n}\n\n// Consider:\nstruct LoanPosition {\n  uint96 field1;\n  uint96 field2;\n  uint64 field3; // All fit in 1 slot\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: lockAndBorrow",
+            "description": "Storage variable 'msg' accessed 2 times without caching",
+            "recommendation": "Cache msg in a memory variable at the start of the function",
+            "estimatedSavings": 2100,
+            "example": "// Before:\nfunction lockAndBorrow() {\n  require(msg.field > 0);\n  msg.field++;\n}\n\n// After:\nfunction lockAndBorrow() {\n  Type memory cached = msg;\n  require(cached.field > 0);\n  cached.field++;\n  msg = cached;\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: borrow",
+            "description": "Storage variable 'position' accessed 2 times without caching",
+            "recommendation": "Cache position in a memory variable at the start of the function",
+            "estimatedSavings": 2100,
+            "example": "// Before:\nfunction borrow() {\n  require(position.field > 0);\n  position.field++;\n}\n\n// After:\nfunction borrow() {\n  Type memory cached = position;\n  require(cached.field > 0);\n  cached.field++;\n  position = cached;\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: borrow",
+            "description": "Storage variable 'msg' accessed 3 times without caching",
+            "recommendation": "Cache msg in a memory variable at the start of the function",
+            "estimatedSavings": 4200,
+            "example": "// Before:\nfunction borrow() {\n  require(msg.field > 0);\n  msg.field++;\n}\n\n// After:\nfunction borrow() {\n  Type memory cached = msg;\n  require(cached.field > 0);\n  cached.field++;\n  msg = cached;\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: repay",
+            "description": "Storage variable 'position' accessed 9 times without caching",
+            "recommendation": "Cache position in a memory variable at the start of the function",
+            "estimatedSavings": 16800,
+            "example": "// Before:\nfunction repay() {\n  require(position.field > 0);\n  position.field++;\n}\n\n// After:\nfunction repay() {\n  Type memory cached = position;\n  require(cached.field > 0);\n  cached.field++;\n  position = cached;\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: unlock",
+            "description": "Storage variable 'position' accessed 6 times without caching",
+            "recommendation": "Cache position in a memory variable at the start of the function",
+            "estimatedSavings": 10500,
+            "example": "// Before:\nfunction unlock() {\n  require(position.field > 0);\n  position.field++;\n}\n\n// After:\nfunction unlock() {\n  Type memory cached = position;\n  require(cached.field > 0);\n  cached.field++;\n  position = cached;\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: unlock",
+            "description": "Storage variable 'msg' accessed 3 times without caching",
+            "recommendation": "Cache msg in a memory variable at the start of the function",
+            "estimatedSavings": 4200,
+            "example": "// Before:\nfunction unlock() {\n  require(msg.field > 0);\n  msg.field++;\n}\n\n// After:\nfunction unlock() {\n  Type memory cached = msg;\n  require(cached.field > 0);\n  cached.field++;\n  msg = cached;\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: liquidate",
+            "description": "Storage variable 'position' accessed 2 times without caching",
+            "recommendation": "Cache position in a memory variable at the start of the function",
+            "estimatedSavings": 2100,
+            "example": "// Before:\nfunction liquidate() {\n  require(position.field > 0);\n  position.field++;\n}\n\n// After:\nfunction liquidate() {\n  Type memory cached = position;\n  require(cached.field > 0);\n  cached.field++;\n  position = cached;\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: _executeLiquidation",
+            "description": "Storage variable 'position' accessed 4 times without caching",
+            "recommendation": "Cache position in a memory variable at the start of the function",
+            "estimatedSavings": 6300,
+            "example": "// Before:\nfunction _executeLiquidation() {\n  require(position.field > 0);\n  position.field++;\n}\n\n// After:\nfunction _executeLiquidation() {\n  Type memory cached = position;\n  require(cached.field > 0);\n  cached.field++;\n  position = cached;\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: _executeLiquidation",
+            "description": "Storage variable 'msg' accessed 3 times without caching",
+            "recommendation": "Cache msg in a memory variable at the start of the function",
+            "estimatedSavings": 4200,
+            "example": "// Before:\nfunction _executeLiquidation() {\n  require(msg.field > 0);\n  msg.field++;\n}\n\n// After:\nfunction _executeLiquidation() {\n  Type memory cached = msg;\n  require(cached.field > 0);\n  cached.field++;\n  msg = cached;\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: batchLiquidate",
+            "description": "Storage variable 'position' accessed 4 times without caching",
+            "recommendation": "Cache position in a memory variable at the start of the function",
+            "estimatedSavings": 6300,
+            "example": "// Before:\nfunction batchLiquidate() {\n  require(position.field > 0);\n  position.field++;\n}\n\n// After:\nfunction batchLiquidate() {\n  Type memory cached = position;\n  require(cached.field > 0);\n  cached.field++;\n  position = cached;\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: updateValuation",
+            "description": "Storage variable 'position' accessed 4 times without caching",
+            "recommendation": "Cache position in a memory variable at the start of the function",
+            "estimatedSavings": 6300,
+            "example": "// Before:\nfunction updateValuation() {\n  require(position.field > 0);\n  position.field++;\n}\n\n// After:\nfunction updateValuation() {\n  Type memory cached = position;\n  require(cached.field > 0);\n  cached.field++;\n  position = cached;\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: getCollateralRatio",
+            "description": "Storage variable 'position' accessed 4 times without caching",
+            "recommendation": "Cache position in a memory variable at the start of the function",
+            "estimatedSavings": 6300,
+            "example": "// Before:\nfunction getCollateralRatio() {\n  require(position.field > 0);\n  position.field++;\n}\n\n// After:\nfunction getCollateralRatio() {\n  Type memory cached = position;\n  require(cached.field > 0);\n  cached.field++;\n  position = cached;\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: _isUndercollateralized",
+            "description": "Storage variable 'position' accessed 4 times without caching",
+            "recommendation": "Cache position in a memory variable at the start of the function",
+            "estimatedSavings": 6300,
+            "example": "// Before:\nfunction _isUndercollateralized() {\n  require(position.field > 0);\n  position.field++;\n}\n\n// After:\nfunction _isUndercollateralized() {\n  Type memory cached = position;\n  require(cached.field > 0);\n  cached.field++;\n  position = cached;\n}"
+          }
+        ]
+      },
+      "timestamp": "2025-11-24T12:32:29.682Z"
+    },
+    {
+      "contract": "ComplianceRegistry",
+      "priority": "MEDIUM",
+      "path": "C:\\Users\\Kevan\\Projects\\Crypto\\unykorn-mainnet-1337\\contracts\\ComplianceRegistry.sol",
+      "linesOfCode": 721,
+      "fileSize": 26848,
+      "analysis": {
+        "contractName": {
+          "threshold": 500,
+          "includeMinorOptimizations": true
+        },
+        "contractPath": "inline",
+        "timestamp": "2025-11-24T12:32:29.684Z",
+        "totalPotentialSavings": 145100,
+        "opportunities": [
+          {
+            "type": "storage-packing",
+            "severity": "medium",
+            "location": "struct JurisdictionRules",
+            "description": "Storage slot optimization possible in struct JurisdictionRules",
+            "recommendation": "Use smaller uint types (uint96, uint64, uint32) where possible to pack multiple variables into single storage slots",
+            "estimatedSavings": 60000,
+            "example": "// Instead of:\nstruct JurisdictionRules {\n  uint256 field1;\n  uint256 field2;\n}\n\n// Consider:\nstruct JurisdictionRules {\n  uint96 field1;\n  uint96 field2;\n  uint64 field3; // All fit in 1 slot\n}"
+          },
+          {
+            "type": "storage-packing",
+            "severity": "medium",
+            "location": "struct DailyTransferLog",
+            "description": "Storage slot optimization possible in struct DailyTransferLog",
+            "recommendation": "Use smaller uint types (uint96, uint64, uint32) where possible to pack multiple variables into single storage slots",
+            "estimatedSavings": 20000,
+            "example": "// Instead of:\nstruct DailyTransferLog {\n  uint256 field1;\n  uint256 field2;\n}\n\n// Consider:\nstruct DailyTransferLog {\n  uint96 field1;\n  uint96 field2;\n  uint64 field3; // All fit in 1 slot\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: updateProfile",
+            "description": "Storage variable 'profile' accessed 7 times without caching",
+            "recommendation": "Cache profile in a memory variable at the start of the function",
+            "estimatedSavings": 12600,
+            "example": "// Before:\nfunction updateProfile() {\n  require(profile.field > 0);\n  profile.field++;\n}\n\n// After:\nfunction updateProfile() {\n  Type memory cached = profile;\n  require(cached.field > 0);\n  cached.field++;\n  profile = cached;\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: updateProfile",
+            "description": "Storage variable 'ComplianceStatus' accessed 2 times without caching",
+            "recommendation": "Cache ComplianceStatus in a memory variable at the start of the function",
+            "estimatedSavings": 2100,
+            "example": "// Before:\nfunction updateProfile() {\n  require(ComplianceStatus.field > 0);\n  ComplianceStatus.field++;\n}\n\n// After:\nfunction updateProfile() {\n  Type memory cached = ComplianceStatus;\n  require(cached.field > 0);\n  cached.field++;\n  ComplianceStatus = cached;\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: updateProfile",
+            "description": "Storage variable 'block' accessed 3 times without caching",
+            "recommendation": "Cache block in a memory variable at the start of the function",
+            "estimatedSavings": 4200,
+            "example": "// Before:\nfunction updateProfile() {\n  require(block.field > 0);\n  block.field++;\n}\n\n// After:\nfunction updateProfile() {\n  Type memory cached = block;\n  require(cached.field > 0);\n  cached.field++;\n  block = cached;\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: addToSanctionsList",
+            "description": "Storage variable 'profile' accessed 2 times without caching",
+            "recommendation": "Cache profile in a memory variable at the start of the function",
+            "estimatedSavings": 2100,
+            "example": "// Before:\nfunction addToSanctionsList() {\n  require(profile.field > 0);\n  profile.field++;\n}\n\n// After:\nfunction addToSanctionsList() {\n  Type memory cached = profile;\n  require(cached.field > 0);\n  cached.field++;\n  profile = cached;\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: addToSanctionsList",
+            "description": "Storage variable 'ComplianceStatus' accessed 2 times without caching",
+            "recommendation": "Cache ComplianceStatus in a memory variable at the start of the function",
+            "estimatedSavings": 2100,
+            "example": "// Before:\nfunction addToSanctionsList() {\n  require(ComplianceStatus.field > 0);\n  ComplianceStatus.field++;\n}\n\n// After:\nfunction addToSanctionsList() {\n  Type memory cached = ComplianceStatus;\n  require(cached.field > 0);\n  cached.field++;\n  ComplianceStatus = cached;\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: unfreezeWallet",
+            "description": "Storage variable 'profile' accessed 2 times without caching",
+            "recommendation": "Cache profile in a memory variable at the start of the function",
+            "estimatedSavings": 2100,
+            "example": "// Before:\nfunction unfreezeWallet() {\n  require(profile.field > 0);\n  profile.field++;\n}\n\n// After:\nfunction unfreezeWallet() {\n  Type memory cached = profile;\n  require(cached.field > 0);\n  cached.field++;\n  profile = cached;\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: unfreezeWallet",
+            "description": "Storage variable 'ComplianceStatus' accessed 2 times without caching",
+            "recommendation": "Cache ComplianceStatus in a memory variable at the start of the function",
+            "estimatedSavings": 2100,
+            "example": "// Before:\nfunction unfreezeWallet() {\n  require(ComplianceStatus.field > 0);\n  ComplianceStatus.field++;\n}\n\n// After:\nfunction unfreezeWallet() {\n  Type memory cached = ComplianceStatus;\n  require(cached.field > 0);\n  cached.field++;\n  ComplianceStatus = cached;\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: setJurisdictionRules",
+            "description": "Storage variable 'rules' accessed 2 times without caching",
+            "recommendation": "Cache rules in a memory variable at the start of the function",
+            "estimatedSavings": 2100,
+            "example": "// Before:\nfunction setJurisdictionRules() {\n  require(rules.field > 0);\n  rules.field++;\n}\n\n// After:\nfunction setJurisdictionRules() {\n  Type memory cached = rules;\n  require(cached.field > 0);\n  cached.field++;\n  rules = cached;\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: checkCompliance",
+            "description": "Storage variable 'profile' accessed 2 times without caching",
+            "recommendation": "Cache profile in a memory variable at the start of the function",
+            "estimatedSavings": 2100,
+            "example": "// Before:\nfunction checkCompliance() {\n  require(profile.field > 0);\n  profile.field++;\n}\n\n// After:\nfunction checkCompliance() {\n  Type memory cached = profile;\n  require(cached.field > 0);\n  cached.field++;\n  profile = cached;\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: canTransfer",
+            "description": "Storage variable 'fromProfile' accessed 5 times without caching",
+            "recommendation": "Cache fromProfile in a memory variable at the start of the function",
+            "estimatedSavings": 8400,
+            "example": "// Before:\nfunction canTransfer() {\n  require(fromProfile.field > 0);\n  fromProfile.field++;\n}\n\n// After:\nfunction canTransfer() {\n  Type memory cached = fromProfile;\n  require(cached.field > 0);\n  cached.field++;\n  fromProfile = cached;\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: canTransfer",
+            "description": "Storage variable 'ComplianceStatus' accessed 2 times without caching",
+            "recommendation": "Cache ComplianceStatus in a memory variable at the start of the function",
+            "estimatedSavings": 2100,
+            "example": "// Before:\nfunction canTransfer() {\n  require(ComplianceStatus.field > 0);\n  ComplianceStatus.field++;\n}\n\n// After:\nfunction canTransfer() {\n  Type memory cached = ComplianceStatus;\n  require(cached.field > 0);\n  cached.field++;\n  ComplianceStatus = cached;\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: canTransfer",
+            "description": "Storage variable 'toProfile' accessed 5 times without caching",
+            "recommendation": "Cache toProfile in a memory variable at the start of the function",
+            "estimatedSavings": 8400,
+            "example": "// Before:\nfunction canTransfer() {\n  require(toProfile.field > 0);\n  toProfile.field++;\n}\n\n// After:\nfunction canTransfer() {\n  Type memory cached = toProfile;\n  require(cached.field > 0);\n  cached.field++;\n  toProfile = cached;\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: canTransfer",
+            "description": "Storage variable 'block' accessed 2 times without caching",
+            "recommendation": "Cache block in a memory variable at the start of the function",
+            "estimatedSavings": 2100,
+            "example": "// Before:\nfunction canTransfer() {\n  require(block.field > 0);\n  block.field++;\n}\n\n// After:\nfunction canTransfer() {\n  Type memory cached = block;\n  require(cached.field > 0);\n  cached.field++;\n  block = cached;\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: checkDailyLimit",
+            "description": "Storage variable 'rules' accessed 3 times without caching",
+            "recommendation": "Cache rules in a memory variable at the start of the function",
+            "estimatedSavings": 4200,
+            "example": "// Before:\nfunction checkDailyLimit() {\n  require(rules.field > 0);\n  rules.field++;\n}\n\n// After:\nfunction checkDailyLimit() {\n  Type memory cached = rules;\n  require(cached.field > 0);\n  cached.field++;\n  rules = cached;\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: checkDailyLimit",
+            "description": "Storage variable 'log' accessed 2 times without caching",
+            "recommendation": "Cache log in a memory variable at the start of the function",
+            "estimatedSavings": 2100,
+            "example": "// Before:\nfunction checkDailyLimit() {\n  require(log.field > 0);\n  log.field++;\n}\n\n// After:\nfunction checkDailyLimit() {\n  Type memory cached = log;\n  require(cached.field > 0);\n  cached.field++;\n  log = cached;\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: recordTransfer",
+            "description": "Storage variable 'log' accessed 3 times without caching",
+            "recommendation": "Cache log in a memory variable at the start of the function",
+            "estimatedSavings": 4200,
+            "example": "// Before:\nfunction recordTransfer() {\n  require(log.field > 0);\n  log.field++;\n}\n\n// After:\nfunction recordTransfer() {\n  Type memory cached = log;\n  require(cached.field > 0);\n  cached.field++;\n  log = cached;\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: getDailyTransferVolume",
+            "description": "Storage variable 'log' accessed 2 times without caching",
+            "recommendation": "Cache log in a memory variable at the start of the function",
+            "estimatedSavings": 2100,
+            "example": "// Before:\nfunction getDailyTransferVolume() {\n  require(log.field > 0);\n  log.field++;\n}\n\n// After:\nfunction getDailyTransferVolume() {\n  Type memory cached = log;\n  require(cached.field > 0);\n  cached.field++;\n  log = cached;\n}"
+          }
+        ]
+      },
+      "timestamp": "2025-11-24T12:32:29.686Z"
+    },
+    {
+      "contract": "FractionalRWA",
+      "priority": "HIGH",
+      "path": "C:\\Users\\Kevan\\Projects\\Crypto\\unykorn-mainnet-1337\\contracts\\FractionalRWA.sol",
+      "linesOfCode": 751,
+      "fileSize": 25871,
+      "analysis": {
+        "contractName": {
+          "threshold": 500,
+          "includeMinorOptimizations": true
+        },
+        "contractPath": "inline",
+        "timestamp": "2025-11-24T12:32:29.688Z",
+        "totalPotentialSavings": 14700,
+        "opportunities": [
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: updateNAV",
+            "description": "Storage variable 'block' accessed 2 times without caching",
+            "recommendation": "Cache block in a memory variable at the start of the function",
+            "estimatedSavings": 2100,
+            "example": "// Before:\nfunction updateNAV() {\n  require(block.field > 0);\n  block.field++;\n}\n\n// After:\nfunction updateNAV() {\n  Type memory cached = block;\n  require(cached.field > 0);\n  cached.field++;\n  block = cached;\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: mintPartition",
+            "description": "Storage variable 'UnykornValidation' accessed 2 times without caching",
+            "recommendation": "Cache UnykornValidation in a memory variable at the start of the function",
+            "estimatedSavings": 2100,
+            "example": "// Before:\nfunction mintPartition() {\n  require(UnykornValidation.field > 0);\n  UnykornValidation.field++;\n}\n\n// After:\nfunction mintPartition() {\n  Type memory cached = UnykornValidation;\n  require(cached.field > 0);\n  cached.field++;\n  UnykornValidation = cached;\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: burnPartition",
+            "description": "Storage variable 'UnykornValidation' accessed 2 times without caching",
+            "recommendation": "Cache UnykornValidation in a memory variable at the start of the function",
+            "estimatedSavings": 2100,
+            "example": "// Before:\nfunction burnPartition() {\n  require(UnykornValidation.field > 0);\n  UnykornValidation.field++;\n}\n\n// After:\nfunction burnPartition() {\n  Type memory cached = UnykornValidation;\n  require(cached.field > 0);\n  cached.field++;\n  UnykornValidation = cached;\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: _transferPartition",
+            "description": "Storage variable 'UnykornValidation' accessed 3 times without caching",
+            "recommendation": "Cache UnykornValidation in a memory variable at the start of the function",
+            "estimatedSavings": 4200,
+            "example": "// Before:\nfunction _transferPartition() {\n  require(UnykornValidation.field > 0);\n  UnykornValidation.field++;\n}\n\n// After:\nfunction _transferPartition() {\n  Type memory cached = UnykornValidation;\n  require(cached.field > 0);\n  cached.field++;\n  UnykornValidation = cached;\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: getAllPartitionBalances",
+            "description": "Storage variable 'Partition' accessed 3 times without caching",
+            "recommendation": "Cache Partition in a memory variable at the start of the function",
+            "estimatedSavings": 4200,
+            "example": "// Before:\nfunction getAllPartitionBalances() {\n  require(Partition.field > 0);\n  Partition.field++;\n}\n\n// After:\nfunction getAllPartitionBalances() {\n  Type memory cached = Partition;\n  require(cached.field > 0);\n  cached.field++;\n  Partition = cached;\n}"
+          }
+        ]
+      },
+      "timestamp": "2025-11-24T12:32:29.689Z"
+    },
+    {
+      "contract": "UnykornRWABase",
+      "priority": "LOW",
+      "path": "C:\\Users\\Kevan\\Projects\\Crypto\\unykorn-mainnet-1337\\contracts\\lib\\UnykornRWABase.sol",
+      "linesOfCode": 376,
+      "fileSize": 14357,
+      "analysis": {
+        "contractName": {
+          "threshold": 500,
+          "includeMinorOptimizations": true
+        },
+        "contractPath": "inline",
+        "timestamp": "2025-11-24T12:32:29.691Z",
+        "totalPotentialSavings": 262100,
+        "opportunities": [
+          {
+            "type": "storage-packing",
+            "severity": "medium",
+            "location": "struct RWAAsset",
+            "description": "Storage slot optimization possible in struct RWAAsset",
+            "recommendation": "Use smaller uint types (uint96, uint64, uint32) where possible to pack multiple variables into single storage slots",
+            "estimatedSavings": 120000,
+            "example": "// Instead of:\nstruct RWAAsset {\n  uint256 field1;\n  uint256 field2;\n}\n\n// Consider:\nstruct RWAAsset {\n  uint96 field1;\n  uint96 field2;\n  uint64 field3; // All fit in 1 slot\n}"
+          },
+          {
+            "type": "storage-packing",
+            "severity": "medium",
+            "location": "struct ComplianceProfile",
+            "description": "Storage slot optimization possible in struct ComplianceProfile",
+            "recommendation": "Use smaller uint types (uint96, uint64, uint32) where possible to pack multiple variables into single storage slots",
+            "estimatedSavings": 60000,
+            "example": "// Instead of:\nstruct ComplianceProfile {\n  uint256 field1;\n  uint256 field2;\n}\n\n// Consider:\nstruct ComplianceProfile {\n  uint96 field1;\n  uint96 field2;\n  uint64 field3; // All fit in 1 slot\n}"
+          },
+          {
+            "type": "storage-packing",
+            "severity": "medium",
+            "location": "struct ProofOfFunds",
+            "description": "Storage slot optimization possible in struct ProofOfFunds",
+            "recommendation": "Use smaller uint types (uint96, uint64, uint32) where possible to pack multiple variables into single storage slots",
+            "estimatedSavings": 80000,
+            "example": "// Instead of:\nstruct ProofOfFunds {\n  uint256 field1;\n  uint256 field2;\n}\n\n// Consider:\nstruct ProofOfFunds {\n  uint96 field1;\n  uint96 field2;\n  uint64 field3; // All fit in 1 slot\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: requireNotExpired",
+            "description": "Storage variable 'block' accessed 2 times without caching",
+            "recommendation": "Cache block in a memory variable at the start of the function",
+            "estimatedSavings": 2100,
+            "example": "// Before:\nfunction requireNotExpired() {\n  require(block.field > 0);\n  block.field++;\n}\n\n// After:\nfunction requireNotExpired() {\n  Type memory cached = block;\n  require(cached.field > 0);\n  cached.field++;\n  block = cached;\n}"
+          }
+        ]
+      },
+      "timestamp": "2025-11-24T12:32:29.692Z"
+    },
+    {
+      "contract": "SystemConfig",
+      "priority": "LOW",
+      "path": "C:\\Users\\Kevan\\Projects\\Crypto\\unykorn-mainnet-1337\\contracts\\SystemConfig.sol",
+      "linesOfCode": 610,
+      "fileSize": 22323,
+      "analysis": {
+        "contractName": {
+          "threshold": 500,
+          "includeMinorOptimizations": true
+        },
+        "contractPath": "inline",
+        "timestamp": "2025-11-24T12:32:29.693Z",
+        "totalPotentialSavings": 14700,
+        "opportunities": [
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: registerCoreModules",
+            "description": "Storage variable 'UnykornValidation' accessed 5 times without caching",
+            "recommendation": "Cache UnykornValidation in a memory variable at the start of the function",
+            "estimatedSavings": 8400,
+            "example": "// Before:\nfunction registerCoreModules() {\n  require(UnykornValidation.field > 0);\n  UnykornValidation.field++;\n}\n\n// After:\nfunction registerCoreModules() {\n  Type memory cached = UnykornValidation;\n  require(cached.field > 0);\n  cached.field++;\n  UnykornValidation = cached;\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: registerSupportServices",
+            "description": "Storage variable 'UnykornValidation' accessed 4 times without caching",
+            "recommendation": "Cache UnykornValidation in a memory variable at the start of the function",
+            "estimatedSavings": 6300,
+            "example": "// Before:\nfunction registerSupportServices() {\n  require(UnykornValidation.field > 0);\n  UnykornValidation.field++;\n}\n\n// After:\nfunction registerSupportServices() {\n  Type memory cached = UnykornValidation;\n  require(cached.field > 0);\n  cached.field++;\n  UnykornValidation = cached;\n}"
+          }
+        ]
+      },
+      "timestamp": "2025-11-24T12:32:29.694Z"
+    },
+    {
+      "contract": "UnyUSDStablecoin",
+      "priority": "HIGH",
+      "path": "C:\\Users\\Kevan\\Projects\\Crypto\\unykorn-mainnet-1337\\contracts\\UnyUSDStablecoin.sol",
+      "linesOfCode": 540,
+      "fileSize": 18449,
+      "analysis": {
+        "contractName": {
+          "threshold": 500,
+          "includeMinorOptimizations": true
+        },
+        "contractPath": "inline",
+        "timestamp": "2025-11-24T12:32:29.696Z",
+        "totalPotentialSavings": 28400,
+        "opportunities": [
+          {
+            "type": "storage-packing",
+            "severity": "medium",
+            "location": "struct MintLimit",
+            "description": "Storage slot optimization possible in struct MintLimit",
+            "recommendation": "Use smaller uint types (uint96, uint64, uint32) where possible to pack multiple variables into single storage slots",
+            "estimatedSavings": 20000,
+            "example": "// Instead of:\nstruct MintLimit {\n  uint256 field1;\n  uint256 field2;\n}\n\n// Consider:\nstruct MintLimit {\n  uint96 field1;\n  uint96 field2;\n  uint64 field3; // All fit in 1 slot\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: mint",
+            "description": "Storage variable 'UnykornValidation' accessed 2 times without caching",
+            "recommendation": "Cache UnykornValidation in a memory variable at the start of the function",
+            "estimatedSavings": 2100,
+            "example": "// Before:\nfunction mint() {\n  require(UnykornValidation.field > 0);\n  UnykornValidation.field++;\n}\n\n// After:\nfunction mint() {\n  Type memory cached = UnykornValidation;\n  require(cached.field > 0);\n  cached.field++;\n  UnykornValidation = cached;\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: burn",
+            "description": "Storage variable 'msg' accessed 2 times without caching",
+            "recommendation": "Cache msg in a memory variable at the start of the function",
+            "estimatedSavings": 2100,
+            "example": "// Before:\nfunction burn() {\n  require(msg.field > 0);\n  msg.field++;\n}\n\n// After:\nfunction burn() {\n  Type memory cached = msg;\n  require(cached.field > 0);\n  cached.field++;\n  msg = cached;\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: transferWithMetadata",
+            "description": "Storage variable 'msg' accessed 2 times without caching",
+            "recommendation": "Cache msg in a memory variable at the start of the function",
+            "estimatedSavings": 2100,
+            "example": "// Before:\nfunction transferWithMetadata() {\n  require(msg.field > 0);\n  msg.field++;\n}\n\n// After:\nfunction transferWithMetadata() {\n  Type memory cached = msg;\n  require(cached.field > 0);\n  cached.field++;\n  msg = cached;\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: getDailyMintLimit",
+            "description": "Storage variable 'mintLimit' accessed 2 times without caching",
+            "recommendation": "Cache mintLimit in a memory variable at the start of the function",
+            "estimatedSavings": 2100,
+            "example": "// Before:\nfunction getDailyMintLimit() {\n  require(mintLimit.field > 0);\n  mintLimit.field++;\n}\n\n// After:\nfunction getDailyMintLimit() {\n  Type memory cached = mintLimit;\n  require(cached.field > 0);\n  cached.field++;\n  mintLimit = cached;\n}"
+          }
+        ]
+      },
+      "timestamp": "2025-11-24T12:32:29.697Z"
+    },
+    {
+      "contract": "VaultProofNFT",
+      "priority": "MEDIUM",
+      "path": "C:\\Users\\Kevan\\Projects\\Crypto\\unykorn-mainnet-1337\\contracts\\VaultProofNFT.sol",
+      "linesOfCode": 621,
+      "fileSize": 21709,
+      "analysis": {
+        "contractName": {
+          "threshold": 500,
+          "includeMinorOptimizations": true
+        },
+        "contractPath": "inline",
+        "timestamp": "2025-11-24T12:32:29.698Z",
+        "totalPotentialSavings": 42000,
+        "opportunities": [
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: mintVaultProof",
+            "description": "Storage variable 'UnykornValidation' accessed 4 times without caching",
+            "recommendation": "Cache UnykornValidation in a memory variable at the start of the function",
+            "estimatedSavings": 6300,
+            "example": "// Before:\nfunction mintVaultProof() {\n  require(UnykornValidation.field > 0);\n  UnykornValidation.field++;\n}\n\n// After:\nfunction mintVaultProof() {\n  Type memory cached = UnykornValidation;\n  require(cached.field > 0);\n  cached.field++;\n  UnykornValidation = cached;\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: mintVaultProof",
+            "description": "Storage variable 'asset' accessed 2 times without caching",
+            "recommendation": "Cache asset in a memory variable at the start of the function",
+            "estimatedSavings": 2100,
+            "example": "// Before:\nfunction mintVaultProof() {\n  require(asset.field > 0);\n  asset.field++;\n}\n\n// After:\nfunction mintVaultProof() {\n  Type memory cached = asset;\n  require(cached.field > 0);\n  cached.field++;\n  asset = cached;\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: mintVaultProof",
+            "description": "Storage variable 'proof' accessed 4 times without caching",
+            "recommendation": "Cache proof in a memory variable at the start of the function",
+            "estimatedSavings": 6300,
+            "example": "// Before:\nfunction mintVaultProof() {\n  require(proof.field > 0);\n  proof.field++;\n}\n\n// After:\nfunction mintVaultProof() {\n  Type memory cached = proof;\n  require(cached.field > 0);\n  cached.field++;\n  proof = cached;\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: burnAsset",
+            "description": "Storage variable 'msg' accessed 2 times without caching",
+            "recommendation": "Cache msg in a memory variable at the start of the function",
+            "estimatedSavings": 2100,
+            "example": "// Before:\nfunction burnAsset() {\n  require(msg.field > 0);\n  msg.field++;\n}\n\n// After:\nfunction burnAsset() {\n  Type memory cached = msg;\n  require(cached.field > 0);\n  cached.field++;\n  msg = cached;\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: updateProof",
+            "description": "Storage variable 'newProof' accessed 12 times without caching",
+            "recommendation": "Cache newProof in a memory variable at the start of the function",
+            "estimatedSavings": 23100,
+            "example": "// Before:\nfunction updateProof() {\n  require(newProof.field > 0);\n  newProof.field++;\n}\n\n// After:\nfunction updateProof() {\n  Type memory cached = newProof;\n  require(cached.field > 0);\n  cached.field++;\n  newProof = cached;\n}"
+          },
+          {
+            "type": "sload-reduction",
+            "severity": "medium",
+            "location": "Function: updateProof",
+            "description": "Storage variable 'asset' accessed 2 times without caching",
+            "recommendation": "Cache asset in a memory variable at the start of the function",
+            "estimatedSavings": 2100,
+            "example": "// Before:\nfunction updateProof() {\n  require(asset.field > 0);\n  asset.field++;\n}\n\n// After:\nfunction updateProof() {\n  Type memory cached = asset;\n  require(cached.field > 0);\n  cached.field++;\n  asset = cached;\n}"
+          }
+        ]
+      },
+      "timestamp": "2025-11-24T12:32:29.699Z"
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+import "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol";
+import "@openzeppelin/contracts/proxy/transparent/ProxyAdmin.sol";
+import "@openzeppelin/contracts/governance/TimelockController.sol";
+import "@openzeppelin/contracts/access/AccessControl.sol";
+
+/**
+ * @title UnykornProxyAdmin
+ * @notice Custom ProxyAdmin with timelock governance
+ * @dev Extends OpenZeppelin ProxyAdmin with additional security controls
+ */
+contract UnykornProxyAdmin is AccessControl {
+    bytes32 public constant UPGRADE_ROLE = keccak256("UPGRADE_ROLE");
+    bytes32 public constant GUARDIAN_ROLE = keccak256("GUARDIAN_ROLE");
+    
+    TimelockController public timelock;
+    address public owner;
+    
+    // Upgrade history tracking
+    struct UpgradeRecord {
+        address proxy;
+        address oldImplementation;
+        address newImplementation;
+        uint256 timestamp;
+        bytes32 reason;
+    }
+    
+    UpgradeRecord[] public upgradeHistory;
+    
+    // Emergency pause mechanism
+    mapping(address => bool) public pausedProxies;
+    
+    event UpgradeScheduled(address indexed proxy, address indexed implementation, uint256 executeAfter);
+    event UpgradeExecuted(address indexed proxy, address indexed implementation);
+    event ProxyPaused(address indexed proxy, address indexed guardian);
+    event ProxyUnpaused(address indexed proxy);
+    
+    constructor(address _timelock) {
+        require(_timelock != address(0), "Invalid timelock");
+        timelock = TimelockController(payable(_timelock));
+        owner = msg.sender;
+        
+        _grantRole(DEFAULT_ADMIN_ROLE, msg.sender);
+        _grantRole(UPGRADE_ROLE, _timelock);
+        _grantRole(GUARDIAN_ROLE, msg.sender);
+    }
+    
+    /**
+     * @notice Pause a proxy (emergency only)
+     * @param proxy Proxy address to pause
+     */
+    function pauseProxy(address proxy) external onlyRole(GUARDIAN_ROLE) {
+        pausedProxies[proxy] = true;
+        emit ProxyPaused(proxy, msg.sender);
+    }
+    
+    /**
+     * @notice Unpause a proxy
+     * @param proxy Proxy address to unpause
+     */
+    function unpauseProxy(address proxy) external onlyRole(DEFAULT_ADMIN_ROLE) {
+        pausedProxies[proxy] = false;
+        emit ProxyUnpaused(proxy);
+    }
+    
+    /**
+     * @notice Upgrade proxy implementation (with timelock)
+     * @param proxy Proxy to upgrade
+     * @param implementation New implementation address
+     */
+    function upgrade(TransparentUpgradeableProxy proxy, address implementation)
+        public
+        onlyRole(UPGRADE_ROLE)
+    {
+        require(!pausedProxies[address(proxy)], "Proxy is paused");
+        
+        address oldImplementation = _getImplementation(address(proxy));
+        
+        // Perform upgrade via proxy
+        ITransparentUpgradeableProxy(address(proxy)).upgradeToAndCall(
+            implementation,
+            ""
+        );
+        
+        // Record upgrade
+        upgradeHistory.push(UpgradeRecord({
+            proxy: address(proxy),
+            oldImplementation: oldImplementation,
+            newImplementation: implementation,
+            timestamp: block.timestamp,
+            reason: bytes32(0)
+        }));
+        
+        emit UpgradeExecuted(address(proxy), implementation);
+    }
+    
+    /**
+     * @notice Upgrade and call (with timelock)
+     * @param proxy Proxy to upgrade
+     * @param implementation New implementation
+     * @param data Initialization call data
+     */
+    function upgradeAndCall(
+        TransparentUpgradeableProxy proxy,
+        address implementation,
+        bytes memory data
+    ) public payable onlyRole(UPGRADE_ROLE) {
+        require(!pausedProxies[address(proxy)], "Proxy is paused");
+        
+        address oldImplementation = _getImplementation(address(proxy));
+        
+        // Perform upgrade via proxy
+        ITransparentUpgradeableProxy(address(proxy)).upgradeToAndCall(
+            implementation,
+            data
+        );
+        
+        // Record upgrade
+        upgradeHistory.push(UpgradeRecord({
+            proxy: address(proxy),
+            oldImplementation: oldImplementation,
+            newImplementation: implementation,
+            timestamp: block.timestamp,
+            reason: bytes32(0)
+        }));
+        
+        emit UpgradeExecuted(address(proxy), implementation);
+    }
+    
+    /**
+     * @notice Get upgrade history count
+     */
+    function getUpgradeHistoryCount() external view returns (uint256) {
+        return upgradeHistory.length;
+    }
+    
+    /**
+     * @notice Get proxy implementation
+     */
+    function getProxyImplementation(TransparentUpgradeableProxy proxy)
+        public
+        view
+        returns (address)
+    {
+        return _getImplementation(address(proxy));
+    }
+    
+    /**
+     * @notice Internal function to get implementation from proxy storage
+     */
+    function _getImplementation(address proxy) internal view returns (address) {
+        bytes32 slot = bytes32(uint256(keccak256("eip1967.proxy.implementation")) - 1);
+        bytes32 data;
+        assembly {
+            data := sload(slot)
+        }
+        return address(uint160(uint256(data)));
+    }
+}
+
+/**
+ * @title UnykornUpgradeGovernance
+ * @notice Timelock controller for Unykorn RWA upgrades
+ * @dev 48-hour delay for production upgrades
+ */
+contract UnykornUpgradeGovernance is TimelockController {
+    uint256 public constant MIN_DELAY = 48 hours;
+    uint256 public constant MAX_DELAY = 30 days;
+    
+    event UpgradeProposed(address indexed proxy, address indexed implementation, uint256 eta);
+    event UpgradeCancelled(bytes32 indexed operationId);
+    
+    constructor(
+        address[] memory proposers,
+        address[] memory executors,
+        address admin
+    ) TimelockController(MIN_DELAY, proposers, executors, admin) {}
+    
+    /**
+     * @notice Schedule a proxy upgrade
+     * @param proxyAdmin ProxyAdmin contract address
+     * @param proxy Proxy to upgrade
+     * @param newImplementation New implementation address
+     * @param salt Unique salt for operation ID
+     */
+    function scheduleUpgrade(
+        address proxyAdmin,
+        address proxy,
+        address newImplementation,
+        bytes32 salt
+    ) external onlyRole(PROPOSER_ROLE) returns (bytes32) {
+        bytes memory data = abi.encodeWithSignature(
+            "upgrade(address,address)",
+            proxy,
+            newImplementation
+        );
+        
+        bytes32 operationId = schedule(
+            proxyAdmin,
+            0,
+            data,
+            bytes32(0),
+            salt,
+            MIN_DELAY
+        );
+        
+        uint256 eta = block.timestamp + MIN_DELAY;
+        emit UpgradeProposed(proxy, newImplementation, eta);
+        
+        return operationId;
+    }
+    
+    /**
+     * @notice Execute a scheduled upgrade
+     * @param proxyAdmin ProxyAdmin contract address
+     * @param proxy Proxy to upgrade
+     * @param newImplementation New implementation address
+     * @param salt Salt used in scheduling
+     */
+    function executeUpgrade(
+        address proxyAdmin,
+        address proxy,
+        address newImplementation,
+        bytes32 salt
+    ) external onlyRole(EXECUTOR_ROLE) {
+        bytes memory data = abi.encodeWithSignature(
+            "upgrade(address,address)",
+            proxy,
+            newImplementation
+        );
+        
+        execute(
+            proxyAdmin,
+            0,
+            data,
+            bytes32(0),
+            salt
+        );
+    }
+    
+    /**
+     * @notice Cancel a scheduled upgrade
+     * @param operationId Operation to cancel
+     */
+    function cancelUpgrade(bytes32 operationId) external onlyRole(PROPOSER_ROLE) {
+        cancel(operationId);
+        emit UpgradeCancelled(operationId);
+    }
+}

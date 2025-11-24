@@ -1,0 +1,41 @@
+{
+  "name": "@unykorn/mcp-validation-server",
+  "version": "1.0.0",
+  "description": "Model Context Protocol server for autonomous smart contract validation, gas optimization, and security scanning",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "validate": "node tools/validate-contract.js",
+    "optimize": "node tools/gas-optimizer.js",
+    "security-scan": "node tools/security-scanner.js",
+    "test": "mocha test/**/*.test.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "smart-contracts",
+    "validation",
+    "security",
+    "gas-optimization",
+    "blockchain"
+  ],
+  "author": "Unykorn",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^0.5.0",
+    "ethers": "^6.9.0",
+    "solc": "^0.8.28",
+    "axios": "^1.6.0",
+    "dotenv": "^16.3.1",
+    "winston": "^3.11.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2",
+    "mocha": "^10.2.0",
+    "chai": "^4.3.10"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

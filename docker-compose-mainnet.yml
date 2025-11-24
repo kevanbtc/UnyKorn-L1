@@ -1,0 +1,216 @@
+version: '3.8'
+
+###############################################################################
+# UNYKORN MAINNET - PRODUCTION DOCKER COMPOSE
+#
+# Chain ID: 1337 (PROTECTED)
+# Purpose: Production validator deployment on AWS
+# Status: SEALED - DO NOT MODIFY GENESIS OR KEYS
+#
+# This compose file uses SEALED genesis and validator keys to ensure
+# no accidental chain regeneration or state loss.
+###############################################################################
+
+services:
+  
+  ##############################################################################
+  # VALIDATOR NODE #1 (Primary)
+  ##############################################################################
+  validator1:
+    image: hyperledger/besu:latest
+    container_name: unykorn-mainnet-validator1
+    hostname: validator1
+    restart: unless-stopped
+    
+    ports:
+      - "8545:8545"    # RPC HTTP
+      - "8546:8546"    # RPC WebSocket
+      - "30303:30303"  # P2P
+      - "9545:9545"    # Metrics
+    
+    volumes:
+      # SEALED genesis - never regenerated
+      - ./genesis-final.json:/var/lib/besu/genesis.json:ro
+      
+      # SEALED validator key - sovereign identity
+      - ./validators/validator1.key:/var/lib/besu/data/key:ro
+      
+      # SEALED bootnode list
+      - ./static-nodes.json:/var/lib/besu/data/static-nodes.json:ro
+      
+      # Persistent blockchain data
+      - validator1_data:/var/lib/besu/data
+      
+      # Logs directory
+      - ./logs/validator1:/var/lib/besu/logs
+    
+    environment:
+      - BESU_NETWORK=mainnet
+      - BESU_CHAIN_ID=1337
+      - BESU_LOGGING=INFO
+      - JAVA_OPTS=-Xmx4g -Xms4g
+    
+    command:
+      - --genesis-file=/var/lib/besu/genesis.json
+      - --data-path=/var/lib/besu/data
+      - --node-private-key-file=/var/lib/besu/data/key
+      
+      # Network Configuration
+      - --network-id=1337
+      - --p2p-enabled=true
+      - --p2p-host=0.0.0.0
+      - --p2p-port=30303
+      - --max-peers=25
+      
+      # RPC Configuration
+      - --rpc-http-enabled=true
+      - --rpc-http-host=0.0.0.0
+      - --rpc-http-port=8545
+      - --rpc-http-cors-origins=*
+      - --rpc-http-api=ADMIN,ETH,NET,WEB3,TXPOOL,DEBUG,TRACE
+      
+      # WebSocket Configuration
+      - --rpc-ws-enabled=true
+      - --rpc-ws-host=0.0.0.0
+      - --rpc-ws-port=8546
+      - --rpc-ws-api=ADMIN,ETH,NET,WEB3,TXPOOL,DEBUG,TRACE
+      
+      # Host Allowlist
+      - --host-allowlist=*
+      
+      # Consensus Configuration (QBFT)
+      - --min-gas-price=0
+      - --miner-enabled=true
+      - --miner-stratum-enabled=false
+      
+      # Metrics & Monitoring
+      - --metrics-enabled=true
+      - --metrics-host=0.0.0.0
+      - --metrics-port=9545
+      
+      # Logging
+      - --logging=INFO
+      
+      # Pruning (for production)
+      - --pruning-enabled=true
+      - --pruning-blocks-retained=1024
+      
+      # Transaction Pool
+      - --tx-pool-retention-hours=24
+      - --tx-pool-max-size=4096
+    
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "--quiet", "http://localhost:8545"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    
+    networks:
+      - unykorn_mainnet
+    
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "100m"
+        max-file: "10"
+
+  ##############################################################################
+  # VALIDATOR NODE #2 (Secondary)
+  ##############################################################################
+  validator2:
+    image: hyperledger/besu:latest
+    container_name: unykorn-mainnet-validator2
+    hostname: validator2
+    restart: unless-stopped
+    
+    ports:
+      - "8547:8545"    # RPC HTTP (different port)
+      - "8548:8546"    # RPC WebSocket
+      - "30304:30303"  # P2P (different port)
+      - "9546:9545"    # Metrics
+    
+    volumes:
+      - ./genesis-final.json:/var/lib/besu/genesis.json:ro
+      - ./validators/validator2.key:/var/lib/besu/data/key:ro
+      - ./static-nodes.json:/var/lib/besu/data/static-nodes.json:ro
+      - validator2_data:/var/lib/besu/data
+      - ./logs/validator2:/var/lib/besu/logs
+    
+    environment:
+      - BESU_NETWORK=mainnet
+      - BESU_CHAIN_ID=1337
+      - BESU_LOGGING=INFO
+      - JAVA_OPTS=-Xmx4g -Xms4g
+    
+    command:
+      - --genesis-file=/var/lib/besu/genesis.json
+      - --data-path=/var/lib/besu/data
+      - --node-private-key-file=/var/lib/besu/data/key
+      - --network-id=1337
+      - --p2p-enabled=true
+      - --p2p-host=0.0.0.0
+      - --p2p-port=30303
+      - --max-peers=25
+      - --rpc-http-enabled=true
+      - --rpc-http-host=0.0.0.0
+      - --rpc-http-port=8545
+      - --rpc-http-cors-origins=*
+      - --rpc-http-api=ADMIN,ETH,NET,WEB3,TXPOOL,DEBUG,TRACE
+      - --rpc-ws-enabled=true
+      - --rpc-ws-host=0.0.0.0
+      - --rpc-ws-port=8546
+      - --rpc-ws-api=ADMIN,ETH,NET,WEB3,TXPOOL,DEBUG,TRACE
+      - --host-allowlist=*
+      - --min-gas-price=0
+      - --miner-enabled=true
+      - --metrics-enabled=true
+      - --metrics-host=0.0.0.0
+      - --metrics-port=9545
+      - --logging=INFO
+      - --pruning-enabled=true
+      - --pruning-blocks-retained=1024
+      - --tx-pool-retention-hours=24
+      - --tx-pool-max-size=4096
+    
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "--quiet", "http://localhost:8545"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    
+    networks:
+      - unykorn_mainnet
+    
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "100m"
+        max-file: "10"
+    
+    depends_on:
+      - validator1
+
+###############################################################################
+# VOLUMES (Named for persistence)
+###############################################################################
+volumes:
+  validator1_data:
+    name: unykorn_mainnet_validator1_data
+    driver: local
+  
+  validator2_data:
+    name: unykorn_mainnet_validator2_data
+    driver: local
+
+###############################################################################
+# NETWORKS
+###############################################################################
+networks:
+  unykorn_mainnet:
+    name: unykorn_mainnet
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16

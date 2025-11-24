@@ -1,0 +1,27 @@
+﻿# Cloudflare secrets
+.env
+.cloudflare/
+cloudflare-tunnel.yml
+
+# SSH keys
+*.pem
+*.key
+
+# AWS credentials
+validator-network-config.json
+
+# Logs
+*.log
+
+# Backups
+backups/
+
+# Cloudflare secrets
+.env
+.cloudflare/
+*.cred.json
+
+# SSH keys
+*.pem
+*.key
+node_modules

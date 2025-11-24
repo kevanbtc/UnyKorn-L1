@@ -1,0 +1,110 @@
+# VALIDATOR KEY EXTRACTION REQUIRED
+================================================================================
+
+STATUS:
+-------
+✓ Genesis block successfully extracted from AWS validator (3.226.97.70)
+✓ Chain ID 1337 verified
+✗ Validator private keys cannot be extracted via RPC (security limitation)
+
+The genesis-final.json has been saved, but validator private keys CANNOT be
+extracted remotely. You need SSH access to extract the key file from:
+  /opt/unykorn/besu/data/key
+
+================================================================================
+OPTION 1: Fix SSH Access (RECOMMENDED)
+================================================================================
+
+A) Identify the Correct SSH Key:
+   1. Go to AWS EC2 Console: https://console.aws.amazon.com/ec2/
+   2. Find your instance with IP: 3.226.97.70
+   3. Check "Key pair assigned at launch" in the Details tab
+   4. The key name shown there is what you need
+
+B) Locate or Recover the Key:
+   - Search your computer for: [key-name].pem
+   - Check: AWS console -> EC2 -> Key Pairs
+   - If lost: You CANNOT re-download AWS keys (they're only given once)
+
+C) If Key is Permanently Lost:
+   1. Stop the EC2 instance
+   2. Detach the root EBS volume
+   3. Launch a temporary EC2 instance
+   4. Attach the volume to the temporary instance
+   5. Mount the volume and extract: /opt/unykorn/besu/data/key
+   6. Copy the key content
+   7. Re-attach volume to original instance and restart
+
+D) Once You Have the Key:
+   .\EXTRACT_FROM_AWS.ps1 -KeyPath "C:\path\to\correct-key.pem"
+
+================================================================================
+OPTION 2: Use AWS Systems Manager (If Enabled)
+================================================================================
+
+If SSM is enabled on your instance:
+
+A) Install Session Manager Plugin:
+   https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-install-plugin.html
+
+B) Find Your Instance ID:
+   aws ec2 describe-instances --region us-east-1 --filters "Name=ip-address,Values=3.226.97.70" --query "Reservations[0].Instances[0].InstanceId" --output text
+
+C) Start Session:
+   aws ssm start-session --target YOUR_INSTANCE_ID --region us-east-1
+
+D) Extract Key:
+   sudo cat /opt/unykorn/besu/data/key
+
+E) Save Output to File:
+   Copy the output and save to: validators\validator1.key
+
+================================================================================
+OPTION 3: Proceed with AWS-Only Mainnet (Acceptable)
+================================================================================
+
+If you cannot extract the key, you can still seal the mainnet:
+
+A) What You Have:
+   ✓ genesis-final.json (extracted successfully)
+   ✓ Validator running on AWS
+   ✓ Chain ID 1337 verified
+   ✗ Validator key remains on AWS only
+
+B) Implications:
+   - Mainnet will run exclusively on AWS
+   - You won't have a local validator backup
+   - Windows machine cannot run a validator for this chain
+   - This is ACCEPTABLE for a production setup (AWS-hosted mainnet)
+
+C) Next Steps:
+   1. Run: .\STOP_LOCAL_DEVNET.ps1
+   2. Document that mainnet is AWS-exclusive
+   3. Set up Cloudflare RPC protection (optional)
+   4. Create regular AWS EC2 snapshots for disaster recovery
+
+================================================================================
+RECOMMENDATION
+================================================================================
+
+Choose Option 3 (AWS-Only) if:
+- You primarily want to lock down the mainnet
+- AWS validator is stable and has backups
+- You don't plan to run local validators
+
+Choose Option 1 (Fix SSH) if:
+- You want local validator capability
+- You need offline key backup
+- You want multi-location redundancy
+
+================================================================================
+TRIED KEYS (All Failed):
+================================================================================
+C:\Users\Kevan\unykorn-key.pem
+C:\Users\Kevan\.ssh\unykorn-validator-2-key.pem
+C:\Users\Kevan\Downloads\UnyKornkey.pem
+C:\Users\Kevan\Downloads\unykorn2key.pem
+
+None of these keys worked with ubuntu@3.226.97.70
+Check AWS Console to find the correct key name.
+================================================================================

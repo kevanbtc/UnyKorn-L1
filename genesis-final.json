@@ -1,0 +1,30 @@
+﻿{
+    "nonce":  "0x0",
+    "extraData":  "0x0000000000000000000000000000000000000000000000000000000000000000e3d8fc8cd90dc851f49af7808a85703988f836410000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "mixHash":  "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+    "gasLimit":  "0x1c9c380",
+    "config":  {
+                   "qbft":  {
+                                "requesttimeoutseconds":  4,
+                                "blockperiodseconds":  2,
+                                "epochlength":  30000
+                            },
+                   "eip158Block":  0,
+                   "berlinBlock":  0,
+                   "eip150Block":  0,
+                   "londonBlock":  0,
+                   "eip155Block":  0,
+                   "byzantiumBlock":  0,
+                   "istanbulBlock":  0,
+                   "petersburgBlock":  0,
+                   "chainId":  1337,
+                   "homesteadBlock":  0,
+                   "constantinopleBlock":  0
+               },
+    "coinbase":  "0x0000000000000000000000000000000000000000",
+    "timestamp":  "0x0",
+    "alloc":  {
+
+              },
+    "difficulty":  "0x1"
+}

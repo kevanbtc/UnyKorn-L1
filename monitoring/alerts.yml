@@ -1,0 +1,244 @@
+groups:
+  - name: blockchain_alerts
+    interval: 30s
+    rules:
+      # Block production stopped
+      - alert: BlockProductionStopped
+        expr: increase(eth_block_number[5m]) == 0
+        for: 5m
+        labels:
+          severity: critical
+          component: blockchain
+        annotations:
+          summary: "Block production has stopped"
+          description: "No new blocks produced in the last 5 minutes on Unykorn Mainnet"
+          runbook: "https://docs.unykorn.org/runbooks/block-production-stopped"
+
+      # High block time
+      - alert: HighBlockTime
+        expr: rate(eth_block_timestamp[5m]) > 15
+        for: 10m
+        labels:
+          severity: warning
+          component: blockchain
+        annotations:
+          summary: "Block time is unusually high"
+          description: "Average block time is {{ $value }}s (expected: 12s)"
+
+      # RPC node down
+      - alert: RPCNodeDown
+        expr: up{job="unykorn-rpc"} == 0
+        for: 2m
+        labels:
+          severity: critical
+          component: infrastructure
+        annotations:
+          summary: "RPC node is down"
+          description: "Unykorn Mainnet RPC node at 3.226.97.70:8545 is unreachable"
+          action: "Check validator health: HEALTH_CHECK_UNYKORN.ps1"
+
+      # High RPC latency
+      - alert: HighRPCLatency
+        expr: histogram_quantile(0.95, rate(http_request_duration_seconds_bucket{job="unykorn-rpc"}[5m])) > 1.0
+        for: 5m
+        labels:
+          severity: warning
+          component: infrastructure
+        annotations:
+          summary: "High RPC latency detected"
+          description: "95th percentile RPC latency is {{ $value }}s"
+
+  - name: contract_alerts
+    interval: 60s
+    rules:
+      # Contract paused
+      - alert: ContractPaused
+        expr: contract_paused_status > 0
+        for: 1m
+        labels:
+          severity: warning
+          component: smart-contracts
+        annotations:
+          summary: "Smart contract is paused"
+          description: "Contract {{ $labels.contract }} is in paused state"
+          contract: "{{ $labels.contract }}"
+
+      # High gas usage
+      - alert: HighGasUsage
+        expr: avg_over_time(contract_transaction_gas[10m]) > 8000000
+        for: 15m
+        labels:
+          severity: warning
+          component: smart-contracts
+        annotations:
+          summary: "Unusually high gas usage detected"
+          description: "Average gas usage for {{ $labels.contract }} is {{ $value }}"
+
+      # Failed transactions spike
+      - alert: HighTransactionFailureRate
+        expr: rate(contract_transaction_failures_total[5m]) > 0.1
+        for: 10m
+        labels:
+          severity: warning
+          component: smart-contracts
+        annotations:
+          summary: "High transaction failure rate"
+          description: "{{ $value | humanizePercentage }} of transactions failing for {{ $labels.contract }}"
+
+      # Collateral ratio below threshold
+      - alert: LowCollateralRatio
+        expr: contract_collateral_ratio < 1.2
+        for: 5m
+        labels:
+          severity: critical
+          component: defi
+        annotations:
+          summary: "Collateral ratio critically low"
+          description: "Collateral ratio is {{ $value }}, liquidation risk imminent"
+          action: "Run liquidation check immediately"
+
+      # Supply cap approaching limit
+      - alert: SupplyCapNearLimit
+        expr: (contract_total_supply / contract_supply_cap) > 0.9
+        for: 10m
+        labels:
+          severity: warning
+          component: smart-contracts
+        annotations:
+          summary: "Supply approaching cap"
+          description: "{{ $labels.contract }} supply at {{ $value | humanizePercentage }} of cap"
+
+  - name: security_alerts
+    interval: 60s
+    rules:
+      # Unusual admin activity
+      - alert: UnusualAdminActivity
+        expr: rate(contract_admin_operations_total[1h]) > 5
+        for: 10m
+        labels:
+          severity: warning
+          component: security
+        annotations:
+          summary: "Unusual admin operation frequency"
+          description: "{{ $value }} admin operations per hour detected"
+          action: "Review admin transaction logs"
+
+      # Large transfer detected
+      - alert: LargeTransferDetected
+        expr: contract_transfer_amount > 1000000
+        for: 1m
+        labels:
+          severity: info
+          component: security
+        annotations:
+          summary: "Large transfer detected"
+          description: "Transfer of {{ $value }} tokens on {{ $labels.contract }}"
+          from: "{{ $labels.from }}"
+          to: "{{ $labels.to }}"
+
+      # Blacklist addition
+      - alert: AddressBlacklisted
+        expr: increase(contract_blacklist_additions_total[1m]) > 0
+        for: 1m
+        labels:
+          severity: warning
+          component: compliance
+        annotations:
+          summary: "Address added to blacklist"
+          description: "{{ $value }} addresses added to blacklist"
+
+      # Multiple failed ownership transfer attempts
+      - alert: FailedOwnershipTransfers
+        expr: rate(contract_failed_ownership_transfers[5m]) > 0
+        for: 5m
+        labels:
+          severity: critical
+          component: security
+        annotations:
+          summary: "Failed ownership transfer attempts detected"
+          description: "Potential attack: {{ $value }} failed ownership transfers"
+          action: "Investigate immediately and consider pausing contracts"
+
+  - name: system_alerts
+    interval: 30s
+    rules:
+      # High CPU usage
+      - alert: HighCPUUsage
+        expr: 100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100) > 80
+        for: 10m
+        labels:
+          severity: warning
+          component: infrastructure
+        annotations:
+          summary: "High CPU usage"
+          description: "CPU usage is {{ $value }}% on {{ $labels.instance }}"
+
+      # High memory usage
+      - alert: HighMemoryUsage
+        expr: (node_memory_MemTotal_bytes - node_memory_MemAvailable_bytes) / node_memory_MemTotal_bytes * 100 > 85
+        for: 10m
+        labels:
+          severity: warning
+          component: infrastructure
+        annotations:
+          summary: "High memory usage"
+          description: "Memory usage is {{ $value }}% on {{ $labels.instance }}"
+
+      # Disk space low
+      - alert: DiskSpaceLow
+        expr: (node_filesystem_avail_bytes / node_filesystem_size_bytes) * 100 < 15
+        for: 10m
+        labels:
+          severity: critical
+          component: infrastructure
+        annotations:
+          summary: "Disk space critically low"
+          description: "Only {{ $value }}% disk space remaining on {{ $labels.instance }}"
+          action: "Clean up or expand storage immediately"
+
+      # Prometheus target down
+      - alert: PrometheusTargetDown
+        expr: up == 0
+        for: 5m
+        labels:
+          severity: warning
+          component: monitoring
+        annotations:
+          summary: "Prometheus target down"
+          description: "Target {{ $labels.job }} on {{ $labels.instance }} is down"
+
+  - name: business_metrics
+    interval: 5m
+    rules:
+      # Low TVL (Total Value Locked)
+      - alert: TVLDropped
+        expr: (contract_total_value_locked - contract_total_value_locked offset 1h) / contract_total_value_locked offset 1h < -0.2
+        for: 10m
+        labels:
+          severity: warning
+          component: business
+        annotations:
+          summary: "TVL dropped significantly"
+          description: "TVL decreased by {{ $value | humanizePercentage }} in the last hour"
+
+      # No user activity
+      - alert: NoUserActivity
+        expr: rate(contract_unique_users_total[1h]) == 0
+        for: 2h
+        labels:
+          severity: info
+          component: business
+        annotations:
+          summary: "No user activity detected"
+          description: "No new unique users in the last 2 hours"
+
+      # High liquidation rate
+      - alert: HighLiquidationRate
+        expr: rate(contract_liquidations_total[1h]) > 10
+        for: 30m
+        labels:
+          severity: warning
+          component: defi
+        annotations:
+          summary: "High liquidation rate"
+          description: "{{ $value }} liquidations per hour - possible market stress"
