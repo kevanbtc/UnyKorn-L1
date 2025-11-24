@@ -142,24 +142,80 @@ These contracts MUST be visible and verifiable on the explorer:
 
 ---
 
-### 3. PHASE 3 BRIDGE CONTRACTS (NOT YET DEPLOYED)
+### 3. TREASURY & RESERVE SYSTEM (PHASE 4 - LIVE) 🔥
+
+#### H. **UnykornTreasury** ✅ DEPLOYED
+- **Address:** `0xb9FA1FD42E8C6767c04cE1765504249200824EB0`
+- **Purpose:** Sovereign treasury with multi-vault reserve management
+- **Type:** Non-upgradeable (immutable monetary base)
+- **Current Holdings:** 10,000 ETH in Genesis Vault (locked until Nov 24, 2026)
+- **Key Functions:**
+  - `createVault(purpose, lockDuration)` - Create timestamped treasury vault
+  - `depositToVault(vaultId)` - Add ETH to existing vault
+  - `withdrawFromVault(vaultId, amount, recipient)` - Withdraw with timelock enforcement
+  - `bindVaultToNFT(vaultId, nftContract, tokenId)` - ERC-6551 token-bound accounts
+  - `getTreasuryValue()` - Returns (total, locked, available)
+  - `vaultCount()` - Number of active vaults
+- **Events to Index:**
+  - `VaultCreated(uint256 vaultId, string purpose, uint256 lockDuration)`
+  - `VaultDeposit(uint256 vaultId, uint256 amount, address depositor)`
+  - `VaultWithdrawal(uint256 vaultId, uint256 amount, address recipient)`
+  - `VaultBoundToNFT(uint256 vaultId, address nftContract, uint256 tokenId)`
+- **Explorer Display:** 
+  - Total treasury value (ETH + USD equivalent)
+  - Locked vs available reserves
+  - List of all vaults with purpose, balance, unlock date
+  - Vault transaction history
+  - Current reserve ratios for UnyUSD backing
+
+#### I. **TreasuryReporter** ✅ DEPLOYED
+- **Address:** `0x86145e86F6721934698c23d9a236C58DF8cEaB45`
+- **Purpose:** Real-time on-chain treasury reporting for explorer integration
+- **Type:** Non-upgradeable (immutable transparency layer)
+- **Key Functions:**
+  - `generateReport()` - Create cryptographically hashed treasury snapshot
+  - `getLatestReport()` - Returns most recent ChainValueReport
+  - `getCurrentChainValue()` - **VIEW FUNCTION FOR EXPLORER** → Returns (totalETH, lockedETH, availableETH, vaults)
+  - `getReportHistory(fromIndex, toIndex)` - Historical report retrieval
+- **ChainValueReport Struct:**
+  - `timestamp` - Unix timestamp of report
+  - `totalTreasuryETH` - Total ETH in all vaults
+  - `lockedTreasuryETH` - Timelocked ETH
+  - `availableTreasuryETH` - Available for operations
+  - `totalVaults` - Number of treasury vaults
+  - `blockNumber` - Block number of report
+  - `reportHash` - Cryptographic integrity hash
+- **Events to Index:**
+  - `ReportGenerated(uint256 reportId, uint256 timestamp, bytes32 reportHash)`
+- **Explorer Display:**
+  - **HOMEPAGE WIDGET: "Chain Value"**
+    - Total Treasury: X ETH ($Y USD)
+    - Locked Reserves: X ETH
+    - Available Reserves: X ETH
+    - Active Vaults: N
+    - Last Updated: Block #XXXXX
+  - Treasury report history with hashes
+  - Downloadable PDF reports (IPFS-anchored)
+
+### 4. PHASE 3 BRIDGE CONTRACTS (NOT YET DEPLOYED)
 
 These contracts are written but NOT YET DEPLOYED. They should NOT appear on the explorer until deployment:
 
-#### H. **ComplianceBridge** (Pending)
+#### J. **ComplianceBridge** (Pending)
 - **Purpose:** Enforce compliance rules for cross-chain transfers
 - **Status:** 80 tests pending (deferred to Phase 3)
 - **Will Be Deployed:** When multi-chain expansion begins
 
-#### I. **CrossChainBridge** (Pending)
+#### K. **CrossChainBridge** (Pending)
 - **Purpose:** Lock/unlock assets for cross-chain transfers
 - **Status:** 80 tests pending (deferred to Phase 3)
 - **Will Be Deployed:** When multi-chain expansion begins
 
-#### J. **XRPLAnchor** (Pending)
+#### L. **XRPLAnchor** (Pending)
 - **Purpose:** XRPL integration for Ripple ecosystem connectivity
 - **Status:** 80 tests pending (deferred to Phase 3)
 - **Will Be Deployed:** When XRPL integration is ready
+- **FUTURE CAPABILITY:** Will connect XRPL $185M+ reserves to Unykorn treasury for multi-currency backing
 
 ---
 
@@ -368,23 +424,88 @@ GET /api/stats                           # Network statistics
 
 ---
 
+---
+
+### 12. SOVEREIGN RESERVE INTEGRATION 🔱
+
+#### **XRPL Reserve Portfolio** (External - Future Integration)
+
+**Status:** Documented in `unykorn-rwa-vault` repository, ready for oracle integration
+
+**Reserve Assets:**
+- **Total Documented Value:** $185,000,000+
+- **XRPL Issuer:** `rE85vHLQwXTNdJ2wv71NxDZfDxSdmLNhR7`
+- **Reserve Portfolio:** `rpP12EQDFjwMTh2Xqr4WFo8zNv36f2o3Pv`
+- **Treasury Wallet:** `rLZq3bpFFt3hxsxzRwDBsQEUWnE7qQNDtJ`
+
+**Multi-Currency Reserves:**
+| Currency | LTV | Haircut | Gateway |
+|----------|-----|---------|---------|
+| USDT | 90% | 10% | Circle |
+| EUR | TBD | TBD | GateHub |
+| GBP | TBD | TBD | Bitstamp |
+| GOLD | TBD | TBD | GateHub |
+| USD | TBD | TBD | Multiple |
+| DONK | TBD | TBD | Custom |
+
+**Documentation:**
+- IPFS-anchored audit trail
+- KYC/AML files
+- Gateway capacity letters
+- Tranche-level payment proofs
+- XRPL ledger transaction history
+
+**Future Explorer Integration:**
+When `XRPLReserveOracle.sol` is deployed, explorer will display:
+- **Combined Chain Value:** Unykorn Treasury ETH + XRPL Reserves (USD)
+- **Multi-Currency Breakdown:** USDT, EUR, GBP, GOLD, USD, DONK balances
+- **Reserve Ratio:** Total reserves / UnyUSD circulating supply
+- **Oracle Status:** Last update timestamp, validator signatures
+- **XRPL Ledger Hash:** Verifiable proof of reserve snapshots
+
+**Sovereign Monetary System Architecture:**
+```
+XRPL (Foreign Reserves) → UnykornTreasury (Accounting) → UnyUSD (Stablecoin) → RWA Tokenization
+$185M+ Multi-Currency     10,000+ ETH Domestic          Backed by 120%+        VaultProofNFT
+```
+
+See `docs/SOVEREIGN_INTEGRATION.md` for full integration architecture (Options A/B/C/D).
+
+---
+
 ## 🔧 CURRENT DEPLOYMENT STATUS
 
 ### ✅ DEPLOYED & SHOULD BE VISIBLE:
 
-1. **CollateralManager** - Proxy + Implementation
-2. **ComplianceRegistry** - Proxy + Implementation
-3. **FractionalRWA** - Proxy + Implementation (ERC-20)
-4. **SystemConfig** - Proxy + Implementation
-5. **UnykornProxyAdmin** - Admin Controller
-6. **UnyUSDStablecoin** - Proxy + Implementation (ERC-20)
-7. **VaultProofNFT** - Proxy + Implementation (ERC-721)
+**Phase 1: Core Infrastructure**
+1. **SystemConfig** - `0xE6f69961Aa54831ee7Ab3F816Ec30Bcc2d545cC8`
+2. **ComplianceRegistry** - `0xdc2aA7852575ba4407bec4a0BfC2856d41C03110`
+
+**Phase 2: RWA & Stablecoin**
+3. **VaultProofNFT** - `0xD24d41a847683a45A9989e39A3d6442B63C9A810` (ERC-721)
+4. **CollateralManager** - `0x55a536da387D5cb52A59B9283AE2643f29E0B099`
+5. **UnyUSDStablecoin** - `0xE70fA70e2FeBF032BF70839baBC57fe2EcadaCfa` (ERC-20)
+6. **FractionalRWA** - Not deployed (deploy per-asset on demand)
+
+**Phase 4: Treasury & Reserve System** 🔥
+7. **UnykornTreasury** - `0xb9FA1FD42E8C6767c04cE1765504249200824EB0` (10,000 ETH reserves)
+8. **TreasuryReporter** - `0x86145e86F6721934698c23d9a236C58DF8cEaB45` (chain value oracle)
+
+**Genesis Contracts** ✨
+9. **UnykornGenesisDNA** - `0x5E9D8C0cD678Ad6Fa6df9CDffF231dc92d38Da9f` (sovereign identity)
+10. **UnykornGenesisFlag** - `0xA61828eFd741dDD9D9FF135f0BF45cE43DF1bf2B` (NFT #0)
 
 ### ⏳ NOT YET DEPLOYED (SHOULD NOT BE VISIBLE):
 
-8. **ComplianceBridge** - Phase 3
-9. **CrossChainBridge** - Phase 3
-10. **XRPLAnchor** - Phase 3
+**Phase 3: Cross-Chain Bridges**
+- **ComplianceBridge** - Pending (requires oracle infrastructure)
+- **CrossChainBridge** - Pending (requires validator network)
+- **XRPLAnchor** - Pending (will integrate $185M+ XRPL reserves)
+
+**Phase 5: Monetary Policy** (Future)
+- **MonetaryPolicy.sol** - Interest rate model, supply caps, stabilization
+- **XRPLReserveOracle.sol** - Multi-signature XRPL reserve oracle
+- **ReserveRatioEnforcer.sol** - 120%+ collateralization enforcement
 
 ---
 
