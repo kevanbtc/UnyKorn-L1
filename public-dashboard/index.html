@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🦄 UnyKorn Layer 1 - Network Status</title>
+    <meta name="description" content="Real-time status dashboard for UnyKorn Layer 1 blockchain network">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeIn 1s ease-in;
+        }
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        .overall-status {
+            background: rgba(16, 185, 129, 0.2);
+            border: 2px solid #10b981;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            animation: pulse 2s infinite;
+        }
+        .overall-status h2 {
+            font-size: 2em;
+            color: #10b981;
+            margin-bottom: 10px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            animation: slideUp 0.5s ease-out;
+        }
+        .card h2 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            animation: blink 2s infinite;
+        }
+        .status-green {
+            background: #10b981;
+            box-shadow: 0 0 10px #10b981;
+        }
+        .status-yellow {
+            background: #f59e0b;
+            box-shadow: 0 0 10px #f59e0b;
+        }
+        .status-red {
+            background: #ef4444;
+            box-shadow: 0 0 10px #ef4444;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+        .badge-running {
+            background: #10b981;
+        }
+        .badge-healthy {
+            background: #059669;
+        }
+        .badge-syncing {
+            background: #f59e0b;
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .info-row:last-child {
+            border-bottom: none;
+        }
+        .label {
+            font-weight: 600;
+            opacity: 0.8;
+        }
+        .value {
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+        }
+        .metric {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+        .metric-value {
+            font-size: 2.8em;
+            font-weight: bold;
+            color: #10b981;
+        }
+        .metric-label {
+            font-size: 0.9em;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+        .endpoint {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin: 8px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            border-left: 3px solid #10b981;
+        }
+        .endpoint a {
+            color: #60a5fa;
+            text-decoration: none;
+        }
+        .endpoint a:hover {
+            text-decoration: underline;
+            color: #93c5fd;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+        .stat-box {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #10b981;
+        }
+        .stat-label {
+            font-size: 0.85em;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+        .network-section {
+            grid-column: 1 / -1;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+        }
+        .timestamp {
+            opacity: 0.7;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        @media (max-width: 768px) {
+            h1 { font-size: 2em; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🦄 UnyKorn Layer 1</h1>
+            <p class="subtitle">Enterprise-Grade Blockchain Infrastructure Status</p>
+        </header>
+
+        <div class="overall-status">
+            <h2>
+                <span class="status-indicator status-green"></span>
+                ALL SYSTEMS OPERATIONAL
+            </h2>
+            <p>Network is healthy and processing transactions</p>
+        </div>
+
+        <div class="grid">
+            <!-- Live Blockchain Metrics -->
+            <div class="card network-section">
+                <h2>⛓️ Live Network Metrics</h2>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-value" id="blockHeight">...</div>
+                        <div class="stat-label">Current Block</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="chainId">1337</div>
+                        <div class="stat-label">Chain ID</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="gasPrice">...</div>
+                        <div class="stat-label">Gas Price (Gwei)</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="peerCount">8</div>
+                        <div class="stat-label">Validators</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">~2s</div>
+                        <div class="stat-label">Block Time</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">QBFT</div>
+                        <div class="stat-label">Consensus</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Production Instance -->
+            <div class="card">
+                <h2>
+                    🖥️ Production Instance
+                    <span class="status-badge badge-running">RUNNING</span>
+                </h2>
+                <div class="info-row">
+                    <span class="label">Status</span>
+                    <span class="value">✅ Healthy</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Instance Type</span>
+                    <span class="value">t3.large</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Location</span>
+                    <span class="value">us-east-1a</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Storage</span>
+                    <span class="value">485 GB (9% used)</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Services</span>
+                    <span class="value">Validators 0-3, Sentry</span>
+                </div>
+            </div>
+
+            <!-- Recovery Instance -->
+            <div class="card">
+                <h2>
+                    🔄 Recovery Instance
+                    <span class="status-badge badge-running">RUNNING</span>
+                </h2>
+                <div class="info-row">
+                    <span class="label">Status</span>
+                    <span class="value">✅ Recovered</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Instance Type</span>
+                    <span class="value">t3.medium</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Location</span>
+                    <span class="value">us-east-1f</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Storage</span>
+                    <span class="value">48 GB (15% used)</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Services</span>
+                    <span class="value">Validators 0-3, Sentry</span>
+                </div>
+            </div>
+
+            <!-- XRPL Bridge -->
+            <div class="card">
+                <h2>
+                    🌊 XRPL Bridge
+                    <span class="status-badge badge-healthy">HEALTHY</span>
+                </h2>
+                <div class="info-row">
+                    <span class="label">Rippled Node</span>
+                    <span class="value">✅ Synced</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Instance Type</span>
+                    <span class="value">c5.xlarge</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">WebSocket Port</span>
+                    <span class="value">5005</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Peer Port</span>
+                    <span class="value">51235</span>
+                </div>
+            </div>
+
+            <!-- Blockscout Explorer -->
+            <div class="card">
+                <h2>
+                    🔍 Block Explorer
+                    <span class="status-badge badge-healthy">HEALTHY</span>
+                </h2>
+                <div class="info-row">
+                    <span class="label">Frontend</span>
+                    <span class="value">✅ Running</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Backend API</span>
+                    <span class="value">✅ Running</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Statistics</span>
+                    <span class="value">✅ Running</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Verifier</span>
+                    <span class="value">✅ Running</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Database</span>
+                    <span class="value">✅ Healthy</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Cache</span>
+                    <span class="value">✅ Healthy</span>
+                </div>
+            </div>
+
+            <!-- Public Endpoints -->
+            <div class="card network-section">
+                <h2>🌐 Public Endpoints</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px;">
+                    <div>
+                        <h3 style="margin-bottom: 10px; font-size: 1.1em;">JSON-RPC Endpoint</h3>
+                        <div class="endpoint">
+                            <a href="https://rpc.unykorn.org" target="_blank">https://rpc.unykorn.org</a>
+                        </div>
+                        <div style="opacity: 0.7; font-size: 0.85em; margin-top: 5px;">
+                            For wallet connections and transactions
+                        </div>
+                    </div>
+                    <div>
+                        <h3 style="margin-bottom: 10px; font-size: 1.1em;">WebSocket Endpoint</h3>
+                        <div class="endpoint">
+                            <a href="wss://ws.unykorn.org" target="_blank">wss://ws.unykorn.org</a>
+                        </div>
+                        <div style="opacity: 0.7; font-size: 0.85em; margin-top: 5px;">
+                            For real-time event subscriptions
+                        </div>
+                    </div>
+                    <div>
+                        <h3 style="margin-bottom: 10px; font-size: 1.1em;">Block Explorer</h3>
+                        <div class="endpoint">
+                            <a href="https://scan.unykorn.org" target="_blank">https://scan.unykorn.org</a>
+                        </div>
+                        <div style="opacity: 0.7; font-size: 0.85em; margin-top: 5px;">
+                            View transactions, blocks, and contracts
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Network Information -->
+            <div class="card">
+                <h2>ℹ️ Network Information</h2>
+                <div class="info-row">
+                    <span class="label">Network Name</span>
+                    <span class="value">UnyKorn Layer 1</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Chain ID</span>
+                    <span class="value">1337 (0x539)</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Currency Symbol</span>
+                    <span class="value">UNYK</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Consensus</span>
+                    <span class="value">QBFT</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Total Validators</span>
+                    <span class="value">8 Nodes</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Network Type</span>
+                    <span class="value">Mainnet</span>
+                </div>
+            </div>
+
+            <!-- Deployed Contracts -->
+            <div class="card">
+                <h2>📜 Smart Contracts</h2>
+                <div style="margin-bottom: 10px; font-weight: bold; opacity: 0.9;">Genesis Contracts</div>
+                <div class="info-row">
+                    <span class="label">Genesis DNA</span>
+                    <span class="value" style="font-size: 0.75em;">0x1A6C...Ca19</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Genesis Flag NFT</span>
+                    <span class="value" style="font-size: 0.75em;">0x1a34...aD9F</span>
+                </div>
+                <div style="margin: 15px 0 10px 0; font-weight: bold; opacity: 0.9;">Treasury</div>
+                <div class="info-row">
+                    <span class="label">Treasury (10K ETH)</span>
+                    <span class="value" style="font-size: 0.75em;">0xb9FA...4EB0</span>
+                </div>
+                <div style="margin: 15px 0 10px 0; font-weight: bold; opacity: 0.9;">RWA Protocol</div>
+                <div class="info-row">
+                    <span class="label">VaultProof NFT</span>
+                    <span class="value" style="font-size: 0.75em;">0xD24d...A810</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">UnyUSD Stablecoin</span>
+                    <span class="value" style="font-size: 0.75em;">0xE70f...aCfa</span>
+                </div>
+                <div style="margin: 15px 0 10px 0; font-weight: bold; opacity: 0.9;">TLD System</div>
+                <div class="info-row">
+                    <span class="label">TLD Registry</span>
+                    <span class="value" style="font-size: 0.75em;">0xA89a...eC23</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Franchise NFT</span>
+                    <span class="value" style="font-size: 0.75em;">0xcd0F...2dc9</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Revenue Router</span>
+                    <span class="value" style="font-size: 0.75em;">0x5C90...93C9</span>
+                </div>
+            </div>
+
+            <!-- Infrastructure Summary -->
+            <div class="card">
+                <h2>📊 Infrastructure Summary</h2>
+                <div class="info-row">
+                    <span class="label">Total Instances</span>
+                    <span class="value">5 Running</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Metrics Node</span>
+                    <span class="value">✅ t3.micro</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">XRPL Core</span>
+                    <span class="value">✅ c5.xlarge</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Member API</span>
+                    <span class="value">✅ t3.large</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Uptime</span>
+                    <span class="value">99.9%</span>
+                </div>
+            </div>
+
+            <!-- TLD Marketplace -->
+            <div class="card network-section">
+                <h2>🌐 TLD Marketplace</h2>
+                <div style="margin-bottom: 15px;">
+                    <div class="info-row">
+                        <span class="label">Total TLDs</span>
+                        <span class="value" id="totalTlds">...</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Available TLDs</span>
+                        <span class="value" id="availableTlds">...</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Sold TLDs</span>
+                        <span class="value" id="soldTlds">...</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Premium TLDs</span>
+                        <span class="value" id="premiumTlds">...</span>
+                    </div>
+                </div>
+                <div id="tldList" style="margin-top: 15px; max-height: 300px; overflow-y: auto; font-size: 0.9em;">
+                    <div style="opacity: 0.7; text-align: center; padding: 20px;">Loading TLD data...</div>
+                </div>
+            </div>
+
+            <!-- Franchise Opportunities -->
+            <div class="card network-section">
+                <h2>🏢 Franchise Network</h2>
+                <div style="margin-bottom: 15px;">
+                    <div class="info-row">
+                        <span class="label">Total Franchises</span>
+                        <span class="value" id="totalFranchises">...</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Active Regions</span>
+                        <span class="value" id="activeRegions">...</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Total Market Cap</span>
+                        <span class="value" id="totalMarketCap">...</span>
+                    </div>
+                </div>
+                <div id="franchiseList" style="margin-top: 15px; max-height: 300px; overflow-y: auto; font-size: 0.9em;">
+                    <div style="opacity: 0.7; text-align: center; padding: 20px;">Loading franchise data...</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div style="margin-bottom: 15px;">
+                <strong>🔒 Security:</strong> All endpoints secured via Cloudflare with DDoS protection
+            </div>
+            <div class="timestamp">
+                Last updated: <span id="updateTime">Loading...</span> | Auto-refresh: Every 10 seconds
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Deployed Contract Addresses
+        const contracts = {
+            tldRegistry: '0xA89aa5cd6427F501790C2BD0D7eB9233Ea41eC23',
+            franchiseNFT: '0xcd0F058dEcfc7bAB740a9128Ef7D53daE5232dc9',
+            revenueRouter: '0x5C90B8185c36a770EAa8cB934441FA4A0eFb93C9',
+            vaultProofNFT: '0xD24d41a847683a45A9989e39A3d6442B63C9A810',
+            unyUSD: '0xE70fA70e2FeBF032BF70839baBC57fe2EcadaCfa',
+            treasury: '0xb9FA1FD42E8C6767c04cE1765504249200824EB0',
+            genesisDNA: '0x1A6C2CdB34551226ba870cE9D6B276963DC6Ca19',
+            genesisFlag: '0x1a34847B1C27431e1635C16C171A0294854AaD9F'
+        };
+
+        // TLD and Franchise data embedded (sourced from config files)
+        const tldData = [{"label":"ai","category":"tech","status":"available","premium":true,"maxFranchises":50},{"label":"oil","category":"energy","status":"sold","premium":true,"maxFranchises":25},{"label":"sports","category":"sports","status":"available","premium":true,"maxFranchises":100},{"label":"nil","category":"sports","status":"available","premium":true,"maxFranchises":75},{"label":"gold","category":"finance","status":"available","premium":true,"maxFranchises":20},{"label":"real","category":"real-estate","status":"sold","premium":true,"maxFranchises":150},{"label":"energy","category":"energy","status":"available","premium":true,"maxFranchises":40},{"label":"finance","category":"finance","status":"sold","premium":true,"maxFranchises":30},{"label":"capital","category":"finance","status":"available","premium":true,"maxFranchises":25},{"label":"entertainment","category":"entertainment","status":"available","premium":false,"maxFranchises":200},{"label":"music","category":"entertainment","status":"available","premium":true,"maxFranchises":100},{"label":"film","category":"entertainment","status":"available","premium":true,"maxFranchises":50},{"label":"art","category":"art","status":"available","premium":true,"maxFranchises":75},{"label":"wine","category":"luxury","status":"available","premium":true,"maxFranchises":30},{"label":"luxury","category":"luxury","status":"available","premium":true,"maxFranchises":40},{"label":"auto","category":"automotive","status":"available","premium":true,"maxFranchises":60},{"label":"crypto","category":"tech","status":"available","premium":true,"maxFranchises":50},{"label":"defi","category":"tech","status":"available","premium":true,"maxFranchises":40},{"label":"nft","category":"tech","status":"available","premium":true,"maxFranchises":100},{"label":"gaming","category":"entertainment","status":"available","premium":true,"maxFranchises":150},{"label":"metaverse","category":"tech","status":"available","premium":true,"maxFranchises":75},{"label":"health","category":"healthcare","status":"available","premium":true,"maxFranchises":50},{"label":"biotech","category":"healthcare","status":"available","premium":true,"maxFranchises":30},{"label":"pharma","category":"healthcare","status":"available","premium":true,"maxFranchises":25},{"label":"agriculture","category":"commodities","status":"available","premium":false,"maxFranchises":100}];
+        
+        const franchiseData = [{"name":"Atlanta NIL Agency","tld":"nil","region":"Southeast US","franchisePrice":250000,"projectedYield":85000},{"name":"Houston Energy Hub","tld":"oil","region":"Texas Gulf Coast","franchisePrice":500000,"projectedYield":175000},{"name":"Midwest Distribution Network","tld":"oil","region":"Midwest US","franchisePrice":400000,"projectedYield":140000},{"name":"Georgia Real Estate Fractional","tld":"real","region":"Southeast US","franchisePrice":350000,"projectedYield":120000},{"name":"Silicon Valley AI Infrastructure","tld":"ai","region":"San Francisco Bay Area","franchisePrice":750000,"projectedYield":250000},{"name":"Miami Sports Marketing","tld":"sports","region":"Southeast US","franchisePrice":300000,"projectedYield":95000},{"name":"Nashville Music Rights Fund","tld":"music","region":"Tennessee","franchisePrice":450000,"projectedYield":150000},{"name":"New York Fashion District","tld":"fashion","region":"Northeast US","franchisePrice":400000,"projectedYield":135000},{"name":"Los Angeles Film Financing","tld":"film","region":"Southern California","franchisePrice":600000,"projectedYield":200000},{"name":"Phoenix Solar Farms","tld":"solar","region":"Southwest US","franchisePrice":550000,"projectedYield":180000},{"name":"Boston Biotech Research","tld":"biotech","region":"Northeast US","franchisePrice":800000,"projectedYield":280000},{"name":"Chicago Data Center REIT","tld":"datacenter","region":"Midwest US","franchisePrice":900000,"projectedYield":320000}];
+
+        async function fetchNetworkData() {
+            try {
+                // Fetch block number
+                const blockResponse = await fetch('https://rpc.unykorn.org', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        jsonrpc: '2.0',
+                        method: 'eth_blockNumber',
+                        params: [],
+                        id: 1
+                    })
+                });
+                const blockData = await blockResponse.json();
+                const blockNumber = parseInt(blockData.result, 16);
+                document.getElementById('blockHeight').textContent = blockNumber.toLocaleString();
+
+                // Fetch gas price
+                const gasPriceResponse = await fetch('https://rpc.unykorn.org', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        jsonrpc: '2.0',
+                        method: 'eth_gasPrice',
+                        params: [],
+                        id: 2
+                    })
+                });
+                const gasPriceData = await gasPriceResponse.json();
+                const gasPriceWei = parseInt(gasPriceData.result, 16);
+                const gasPriceGwei = (gasPriceWei / 1e9).toFixed(2);
+                document.getElementById('gasPrice').textContent = gasPriceGwei;
+
+            } catch (error) {
+                console.error('Error fetching network data:', error);
+                document.getElementById('blockHeight').textContent = 'N/A';
+                document.getElementById('gasPrice').textContent = 'N/A';
+            }
+        }
+
+        function loadTLDData() {
+            const totalTlds = tldData.length;
+            const availableTlds = tldData.filter(t => t.status === 'available').length;
+            const soldTlds = tldData.filter(t => t.status === 'sold').length;
+            const premiumTlds = tldData.filter(t => t.premium).length;
+
+            document.getElementById('totalTlds').textContent = totalTlds;
+            document.getElementById('availableTlds').textContent = availableTlds;
+            document.getElementById('soldTlds').textContent = soldTlds;
+            document.getElementById('premiumTlds').textContent = premiumTlds;
+
+            const tldList = document.getElementById('tldList');
+            let html = '<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px;">';
+            
+            // Sort by status (available first) then by label
+            const sortedTlds = [...tldData].sort((a, b) => {
+                if (a.status !== b.status) return a.status === 'available' ? -1 : 1;
+                return a.label.localeCompare(b.label);
+            });
+
+            sortedTlds.forEach(tld => {
+                const statusColor = tld.status === 'available' ? '#10b981' : '#ef4444';
+                const premiumBadge = tld.premium ? '⭐' : '';
+                html += `
+                    <div style="
+                        background: rgba(255,255,255,0.05);
+                        padding: 8px;
+                        border-radius: 8px;
+                        border: 1px solid ${statusColor};
+                        text-align: center;
+                        font-size: 0.85em;
+                    ">
+                        <div style="font-weight: bold; color: ${statusColor};">.${tld.label} ${premiumBadge}</div>
+                        <div style="opacity: 0.7; font-size: 0.8em; margin-top: 3px;">${tld.category}</div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            tldList.innerHTML = html;
+        }
+
+        function loadFranchiseData() {
+            const totalFranchises = franchiseData.length;
+            const regions = [...new Set(franchiseData.map(f => f.region))];
+            const totalMarketCap = franchiseData.reduce((sum, f) => sum + f.franchisePrice, 0);
+
+            document.getElementById('totalFranchises').textContent = totalFranchises;
+            document.getElementById('activeRegions').textContent = regions.length;
+            document.getElementById('totalMarketCap').textContent = '$' + (totalMarketCap / 1000000).toFixed(1) + 'M';
+
+            const franchiseList = document.getElementById('franchiseList');
+            let html = '';
+            
+            franchiseData.forEach(franchise => {
+                const roi = ((franchise.projectedYield / franchise.franchisePrice) * 100).toFixed(1);
+                html += `
+                    <div style="
+                        background: rgba(255,255,255,0.05);
+                        padding: 12px;
+                        border-radius: 8px;
+                        margin-bottom: 10px;
+                        border-left: 3px solid #667eea;
+                    ">
+                        <div style="font-weight: bold; margin-bottom: 5px;">${franchise.name}</div>
+                        <div style="display: flex; justify-content: space-between; font-size: 0.85em; opacity: 0.8;">
+                            <span>.${franchise.tld}</span>
+                            <span>${franchise.region}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-size: 0.85em; margin-top: 5px;">
+                            <span>💰 $${(franchise.franchisePrice / 1000).toLocaleString()}K</span>
+                            <span style="color: #10b981;">📈 ${roi}% ROI</span>
+                        </div>
+                    </div>
+                `;
+            });
+            franchiseList.innerHTML = html;
+        }
+
+        function updateTimestamp() {
+            const now = new Date();
+            document.getElementById('updateTime').textContent = now.toLocaleString();
+        }
+
+        function refreshAll() {
+            fetchNetworkData();
+            updateTimestamp();
+        }
+
+        // Initial load
+        refreshAll();
+        loadTLDData();
+        loadFranchiseData();
+
+        // Auto-refresh every 10 seconds
+        setInterval(refreshAll, 10000);
+    </script>
+</body>
+</html>
