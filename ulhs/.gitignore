@@ -1,0 +1,54 @@
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+
+# Build artifacts
+artifacts/
+cache/
+typechain-types/
+out/
+broadcast/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Deployments (keep tracked for transparency)
+# deployments/
+
+# Test artifacts
+coverage/
+coverage.json
+*.lcov
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Hardhat
+artifacts-zk/
+cache-zk/
+
+# Foundry
+lib/
+!lib/openzeppelin-contracts
+
+# Temporary files
+tmp/
+temp/
+*.tmp

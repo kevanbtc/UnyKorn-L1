@@ -1,0 +1,113 @@
+type Hub {
+  id: ID!
+  address: String!
+  name: String!
+  hubType: String!
+  totalLiquidity: String!
+  flashLoanFeeBps: Int!
+  isActive: Boolean!
+  spokes: [Spoke!]!
+  supportedAssets: [Asset!]!
+}
+
+type Spoke {
+  id: ID!
+  address: String!
+  name: String!
+  clientTLD: String!
+  hub: Hub!
+  creditLimit: String!
+  creditUtilized: String!
+  isActive: Boolean!
+  allowedAssets: [Asset!]!
+}
+
+type Asset {
+  id: ID!
+  address: String!
+  symbol: String!
+  name: String!
+  decimals: Int!
+  oracleAddress: String!
+  volatilityIndex: Int!
+  allowedInHubs: Boolean!
+  allowedInSpokes: Boolean!
+  isActive: Boolean!
+  proofOfFunds: ProofOfFunds
+}
+
+type ProofOfFunds {
+  proofHash: String!
+  backedAmount: String!
+  timestamp: String!
+  provider: String!
+  proofType: String!
+  metadata: String!
+  isActive: Boolean!
+}
+
+type UserPosition {
+  user: String!
+  spoke: Spoke!
+  totalCollateralUSD: String!
+  totalDebtUSD: String!
+  healthFactor: String!
+  collateral: [Collateral!]!
+  debt: [Debt!]!
+}
+
+type Collateral {
+  asset: Asset!
+  amount: String!
+}
+
+type Debt {
+  asset: Asset!
+  amount: String!
+}
+
+type ComplianceStatus {
+  user: String!
+  canSupply: Boolean!
+  canBorrow: Boolean!
+  lastUpdated: String!
+  kycProvider: String!
+  complianceTier: String!
+}
+
+type Query {
+  # Hub queries
+  hubs: [Hub!]!
+  hub(address: String!): Hub
+  hubByName(name: String!): Hub
+  
+  # Spoke queries
+  spokes(hubAddress: String!): [Spoke!]!
+  spoke(address: String!): Spoke
+  
+  # Asset queries
+  assets: [Asset!]!
+  asset(address: String!): Asset
+  assetBySymbol(symbol: String!): Asset
+  hubAssets: [Asset!]!
+  spokeAssets: [Asset!]!
+  
+  # User queries
+  userPosition(spokeAddress: String!, userAddress: String!): UserPosition
+  userCompliance(userAddress: String!): ComplianceStatus
+  
+  # Proof-of-Funds queries
+  proofOfFunds(assetAddress: String!): ProofOfFunds
+  allProofs(assetAddress: String!): [ProofOfFunds!]!
+}
+
+type Mutation {
+  # Supply/Borrow operations
+  supply(spokeAddress: String!, assetAddress: String!, amount: String!): String!
+  borrow(spokeAddress: String!, hubAddress: String!, assetAddress: String!, amount: String!): String!
+  repay(spokeAddress: String!, hubAddress: String!, assetAddress: String!, amount: String!): String!
+  withdraw(spokeAddress: String!, assetAddress: String!, amount: String!): String!
+  
+  # Flash loan
+  executeFlashLoan(hubAddress: String!, receiverAddress: String!, assetAddress: String!, amount: String!, params: String!): String!
+}
