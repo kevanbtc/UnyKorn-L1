@@ -43,7 +43,7 @@
     "@openzeppelin/hardhat-upgrades": "^3.9.1",
     "@typechain/ethers-v6": "^0.5.0",
     "@typechain/hardhat": "^9.0.0",
-    "axios": "^1.13.2",
+    "axios": "^1.16.0",
     "chai": "^4.3.10",
     "hardhat": "^2.19.4",
     "hardhat-gas-reporter": "^1.0.9",
